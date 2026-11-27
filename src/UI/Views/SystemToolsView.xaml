@@ -1,0 +1,112 @@
+<UserControl x:Class="NexusOptimizer.UI.Views.SystemToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="System Tools" Style="{StaticResource HeadingXL}"/>
+            <TextBlock Style="{StaticResource BodyText}" Margin="0,4,0,0">
+                Quick access to built-in Windows utilities and diagnostic tools.
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Quick Launch Grid -->
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="QUICK LAUNCH" Style="{StaticResource LabelText}" Margin="0,0,0,16"/>
+                <ItemsControl ItemsSource="{Binding Tools}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource SecondaryButton}"
+                                    Margin="0,0,8,8"
+                                    Padding="16,10"
+                                    Command="{Binding DataContext.LaunchToolCommand,
+                                              RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding Name}"
+                                    ToolTip="{Binding Description}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Icon}" FontSize="16" Margin="0,0,8,0"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- Diagnostic Commands (require elevation) -->
+        <Border Grid.Row="4" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="DIAGNOSTIC COMMANDS" Style="{StaticResource LabelText}" Margin="0,0,0,4"/>
+                <TextBlock Style="{StaticResource BodyText}" FontSize="11" Margin="0,0,0,16">
+                    These commands run in an elevated window and require Administrator privileges.
+                </TextBlock>
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Margin="0,0,12,0"
+                            Command="{Binding RunSfcCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔍" FontSize="15" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <StackPanel>
+                                <TextBlock Text="SFC /scannow" FontWeight="SemiBold"/>
+                                <TextBlock Text="System File Checker" FontSize="10" Opacity="0.7"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Command="{Binding RunDismCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🏥" FontSize="15" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <StackPanel>
+                                <TextBlock Text="DISM CheckHealth" FontWeight="SemiBold"/>
+                                <TextBlock Text="Windows Image Health" FontSize="10" Opacity="0.7"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Info panel -->
+        <Border Grid.Row="6" Background="#0A00C8FF" CornerRadius="8" Padding="16">
+            <StackPanel>
+                <TextBlock Text="ℹ ABOUT SYSTEM TOOLS" Style="{StaticResource LabelText}"
+                           Margin="0,0,0,8" Foreground="{StaticResource AccentBlueDim}"/>
+                <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource TextPrimary}">
+                    NEXUS Optimizer only launches official Windows built-in tools. No hidden commands are executed.
+                    Every action is logged in the Activity Logs tab. SFC and DISM require Administrator privileges
+                    and will open a visible elevated command window so you can review the output.
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- Status bar -->
+        <Border Grid.Row="8" Background="{StaticResource BackgroundCard}"
+                CornerRadius="8" Padding="16,10">
+            <TextBlock Text="{Binding StatusText, FallbackValue='Ready.'}"
+                       Style="{StaticResource BodyText}"
+                       VerticalAlignment="Center"/>
+        </Border>
+    </Grid>
+</UserControl>

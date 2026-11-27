@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AppendPlatformToOutputPath>false</AppendPlatformToOutputPath>
+    <AssemblyName>NexusOptimizer</AssemblyName>
+    <RootNamespace>NexusOptimizer</RootNamespace>
+    <ApplicationIcon>..\assets\icons\nexus.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>NEXUS Optimizer Contributors</Authors>
+    <Company>NEXUS Optimizer</Company>
+    <Product>NEXUS Optimizer</Product>
+    <Description>A professional open-source Windows optimization application.</Description>
+    <Copyright>Copyright © 2024-2026 NEXUS Optimizer Contributors</Copyright>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <StartupObject>NexusOptimizer.App</StartupObject>
+    <!-- Publish settings -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Microsoft DI container for the application composition root -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <!-- Microsoft.Management.Infrastructure for WMI - MIT compatible -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\assets\icons\**" Condition="Exists('..\assets\icons\')" />
+  </ItemGroup>
+
+</Project>
