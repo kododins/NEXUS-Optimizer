@@ -27,6 +27,8 @@ coverage*.json
 
 # Publish output
 publish/
+dist/
+artifacts/
 *.publishsettings
 
 # NuGet

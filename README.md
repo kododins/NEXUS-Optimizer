@@ -4,6 +4,20 @@ A Windows desktop optimization and cleanup utility built with WPF and .NET 8.
 NEXUS Optimizer focuses on transparent, reversible actions: every optimization
 explains what it changes, its side effects, and how to undo it.
 
+## Screenshots
+
+### Dashboard
+
+![Dashboard showing live CPU, RAM, and disk usage](docs/screenshots/dashboard.png)
+
+### System Cleaner
+
+![System Cleaner after scanning temporary files](docs/screenshots/system-cleaner.png)
+
+### Optimizations
+
+![Optimizations page with a documented action selected](docs/screenshots/optimizations.png)
+
 ## Features
 
 - **Dashboard** — live CPU, RAM, and disk usage plus hardware and Windows details.
@@ -73,11 +87,29 @@ The project is configured for a self-contained, single-file `win-x64` publish:
 dotnet publish src\NexusOptimizer.csproj -c Release
 ```
 
+For a complete release package, use the publish script. It performs a clean
+Release build, runs the test suite, publishes the self-contained app, creates a
+ZIP, and writes a SHA256 checksum:
+
+```powershell
+.\scripts\publish.ps1
+```
+
+Output is written to `dist\`:
+
+```text
+NexusOptimizer-v1.0.0-win-x64.zip
+NexusOptimizer-v1.0.0-win-x64.zip.sha256
+```
+
 ## Project layout
 
 ```text
 NexusOptimizer.sln
+.github\                   Issue and pull request templates
 assets\icons\              Application icon
+docs\screenshots\          Application screenshots
+scripts\publish.ps1        Release build, publish, ZIP, and checksum
 src\
   App.xaml / App.xaml.cs   Startup, DI composition, global error handling
   Cleaner\                 Safe scan/clean service
@@ -108,6 +140,14 @@ Application logs are written to:
 ```
 
 The log is local-only and can be opened from the **Logs** page.
+
+## Documentation
+
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [License](LICENSE)
 
 ## License
 
