@@ -4,6 +4,14 @@ All notable changes to NEXUS Optimizer are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Activity Logs now render the timestamp, level, category, and message columns
+  instead of showing `NexusOptimizer.Core.Models.LogEntry`; the row container
+  uses the GridView-compatible template, and log details appear as a tooltip.
+
 ## [1.0.0] - 2026-11-28
 
 First stable release: a self-contained, single-file `win-x64` build for
