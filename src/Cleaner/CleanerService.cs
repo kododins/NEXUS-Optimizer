@@ -95,7 +95,8 @@ public sealed class CleanerService
             Description = description,
             Path = path,
             ItemType = type,
-            IsSafeToDelete = true
+            IsSafeToDelete = true,
+            FilePattern = pattern
         };
 
         if (!Directory.Exists(path) || IsProtected(path))
@@ -228,7 +229,7 @@ public sealed class CleanerService
                 if (!Directory.Exists(item.Path) || IsProtected(item.Path))
                     continue;
 
-                CleanDirectory(item.Path, ref bytesFreed, ref filesDeleted, errors);
+                CleanDirectory(item.Path, item.FilePattern, ref bytesFreed, ref filesDeleted, errors);
             }
         });
 
@@ -239,11 +240,16 @@ public sealed class CleanerService
         return (bytesFreed, filesDeleted, errors);
     }
 
-    private void CleanDirectory(string path, ref long bytesFreed, ref int filesDeleted, List<string> errors)
+    private void CleanDirectory(
+        string path,
+        string pattern,
+        ref long bytesFreed,
+        ref int filesDeleted,
+        List<string> errors)
     {
         try
         {
-            foreach (var file in EnumerateFilesSafe(path, "*"))
+            foreach (var file in EnumerateFilesSafe(path, pattern))
             {
                 if (IsProtected(Path.GetDirectoryName(file) ?? ""))
                     continue;
@@ -295,6 +301,11 @@ public sealed class CleanerService
     /// </summary>
     private static IEnumerable<string> EnumerateFilesSafe(string root, string pattern)
     {
+        // Never traverse a reparse-point root: a junction could redirect a temp
+        // path into personal or system folders.
+        if (IsReparsePoint(root))
+            yield break;
+
         var pending = new Stack<string>();
         pending.Push(root);
 
@@ -315,15 +326,24 @@ public sealed class CleanerService
 
             foreach (var sub in subdirs)
             {
-                try
-                {
-                    if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) != 0)
-                        continue; // Do not follow junctions/symlinks
-                }
-                catch { continue; }
+                if (IsReparsePoint(sub))
+                    continue; // Do not follow junctions/symlinks
 
                 pending.Push(sub);
             }
+        }
+    }
+
+    /// <summary>Treats unreadable paths as reparse points so they are never followed.</summary>
+    private static bool IsReparsePoint(string path)
+    {
+        try
+        {
+            return (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
+        }
+        catch
+        {
+            return true;
         }
     }
 

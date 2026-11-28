@@ -71,7 +71,7 @@ public sealed class OptimizationService
             Id = "disk-cleanup",
             Name = "Run Disk Cleanup",
             Description = "Opens the built-in Windows Disk Cleanup tool.",
-            WhatItDoes = "Launches 'cleanmgr.exe /sagerun:1' — the official Microsoft disk cleanup utility.",
+            WhatItDoes = "Launches 'cleanmgr.exe' — the official Microsoft disk cleanup utility.",
             WhatItChanges = "You choose which categories to delete inside the tool.",
             SideEffects = "None — you retain full control inside the Disk Cleanup window.",
             HowToReverse = "Files deleted by Disk Cleanup cannot be recovered unless backed up.",
@@ -82,15 +82,15 @@ public sealed class OptimizationService
         new OptimizationAction
         {
             Id = "storage-sense",
-            Name = "Run Storage Sense Now",
-            Description = "Runs the Windows Storage Sense cleanup immediately.",
-            WhatItDoes = "Invokes Storage Sense via the Windows Settings URI.",
-            WhatItChanges = "Cleans up temporary files, Recycle Bin items, and optional cleanup items as configured.",
-            SideEffects = "Items in Recycle Bin older than your configured threshold may be deleted.",
+            Name = "Open Storage Sense Settings",
+            Description = "Opens Windows Storage Sense settings to review and run cleanup.",
+            WhatItDoes = "Opens the Storage Sense settings page (ms-settings:storagesense).",
+            WhatItChanges = "Nothing automatically — Windows removes files only after you confirm cleanup in Settings.",
+            SideEffects = "Files deleted by Storage Sense cannot be recovered.",
             HowToReverse = "Items permanently deleted by Storage Sense cannot be recovered.",
             Category = OptimizationCategory.Storage,
             RequiresElevation = false,
-            IsDestructive = true
+            IsDestructive = false
         },
         new OptimizationAction
         {
@@ -121,7 +121,7 @@ public sealed class OptimizationService
                 "Set High Performance Power Plan" => await SetPowerPlanAsync("SCHEME_MIN", progress),
                 "Set Balanced Power Plan" => await SetPowerPlanAsync("SCHEME_BALANCED", progress),
                 "Run Disk Cleanup" => await LaunchDiskCleanupAsync(progress),
-                "Run Storage Sense Now" => await RunStorageSenseAsync(progress),
+                "Open Storage Sense Settings" => await RunStorageSenseAsync(progress),
                 "Run Windows Maintenance" => await RunMaintenanceAsync(progress),
                 _ => false
             };

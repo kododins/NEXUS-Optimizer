@@ -21,6 +21,9 @@ public sealed class CleanerItem : INotifyPropertyChanged
     public bool IsSafeToDelete { get; init; } = true;
     public CleanerItemType ItemType { get; init; }
 
+    /// <summary>File pattern used during scan; cleanup deletes only matching files.</summary>
+    public string FilePattern { get; init; } = "*";
+
     public long SizeBytes
     {
         get => _sizeBytes;

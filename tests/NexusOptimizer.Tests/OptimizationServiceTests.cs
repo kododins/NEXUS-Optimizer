@@ -34,6 +34,20 @@ public sealed class OptimizationServiceTests
     }
 
     [Fact]
+    public void ActionDescriptions_MatchImplementedCommands()
+    {
+        var actions = new OptimizationService().GetAvailableOptimizations();
+
+        var diskCleanup = Assert.Single(actions, a => a.Id == "disk-cleanup");
+        Assert.Contains("cleanmgr.exe", diskCleanup.WhatItDoes);
+        Assert.DoesNotContain("/sagerun", diskCleanup.WhatItDoes);
+
+        var storageSense = Assert.Single(actions, a => a.Id == "storage-sense");
+        Assert.Contains("ms-settings:storagesense", storageSense.WhatItDoes);
+        Assert.Contains("settings", storageSense.Description, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public async Task ExecuteAsync_UnknownAction_EndsInFailedState()
     {
         var service = new OptimizationService();

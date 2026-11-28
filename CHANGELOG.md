@@ -6,6 +6,17 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Thumbnail Cache cleanup now deletes only the files matched by the scan
+  pattern instead of every file in the Explorer cache folder.
+- The cleaner refuses to traverse a reparse-point root, so a junction cannot
+  redirect cleanup into personal or system folders.
+- The elevated helper only writes its result to a validated, newly created
+  file in the current user's temp directory.
+- Corrected Disk Cleanup and Storage Sense descriptions to match their actual
+  behavior; Storage Sense now opens Settings instead of claiming to run cleanup.
+
 ## P2 — Engineering and release readiness
 
 ### Added

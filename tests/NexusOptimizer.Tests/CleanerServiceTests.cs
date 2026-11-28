@@ -3,6 +3,7 @@
 
 using NexusOptimizer.Cleaner;
 using NexusOptimizer.Core.Models;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 
@@ -21,12 +22,17 @@ public sealed class CleanerServiceTests
     private static bool IsProtected(string path) =>
         (bool)IsProtectedMethod.Invoke(null, new object?[] { path })!;
 
-    private static CleanerItem Item(string path, bool selected = true) => new()
+    private static CleanerItem Item(
+        string path,
+        bool selected = true,
+        string pattern = "*",
+        CleanerItemType type = CleanerItemType.UserTemp) => new()
     {
         Category = "Tests",
         Description = "Isolated test item",
         Path = path,
-        ItemType = CleanerItemType.UserTemp,
+        ItemType = type,
+        FilePattern = pattern,
         IsSafeToDelete = true,
         IsSelected = selected
     };
@@ -147,6 +153,76 @@ public sealed class CleanerServiceTests
         {
             try { Directory.Delete(directory, true); } catch { }
         }
+    }
+
+    [Fact]
+    public async Task CleanAsync_ThumbnailCache_DeletesOnlyScannedPattern()
+    {
+        var directory = CreateTestDirectory();
+        try
+        {
+            var thumbnail = Path.Combine(directory, "thumbcache_1.db");
+            var icon = Path.Combine(directory, "iconcache_1.db");
+            File.WriteAllBytes(thumbnail, new byte[100]);
+            File.WriteAllBytes(icon, new byte[200]);
+
+            var (freed, deleted, errors) = await new CleanerService()
+                .CleanAsync([Item(directory, pattern: "thumbcache_*.db", type: CleanerItemType.ThumbnailCache)]);
+
+            Assert.Equal(100, freed);
+            Assert.Equal(1, deleted);
+            Assert.Empty(errors);
+            Assert.False(File.Exists(thumbnail));
+            Assert.True(File.Exists(icon));
+        }
+        finally
+        {
+            try { Directory.Delete(directory, true); } catch { }
+        }
+    }
+
+    [Fact]
+    public async Task CleanAsync_DoesNotFollowReparsePointRoot()
+    {
+        var target = CreateTestDirectory();
+        var link = Path.Combine(Path.GetTempPath(), "nexus-link-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            File.WriteAllBytes(Path.Combine(target, "keep.tmp"), new byte[50]);
+            Assert.True(TryCreateJunction(link, target), "Could not create test junction.");
+
+            var (freed, deleted, errors) = await new CleanerService()
+                .CleanAsync([Item(link)]);
+
+            Assert.Equal(0, freed);
+            Assert.Equal(0, deleted);
+            Assert.Empty(errors);
+            Assert.True(File.Exists(Path.Combine(target, "keep.tmp")));
+        }
+        finally
+        {
+            try { if (Directory.Exists(link)) Directory.Delete(link); } catch { }
+            try { Directory.Delete(target, true); } catch { }
+        }
+    }
+
+    private static bool TryCreateJunction(string link, string target)
+    {
+        using var process = Process.Start(new ProcessStartInfo(
+            "cmd.exe",
+            $"/c mklink /J \"{link}\" \"{target}\"")
+        {
+            CreateNoWindow = true,
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        });
+        if (process is null) return false;
+
+        process.StandardOutput.ReadToEnd();
+        process.StandardError.ReadToEnd();
+        process.WaitForExit();
+        return process.ExitCode == 0;
     }
 
     [Fact]

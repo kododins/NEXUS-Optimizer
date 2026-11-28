@@ -96,6 +96,13 @@ public partial class App : Application
 
     private async Task RunElevatedActionAsync(string actionId, string resultPath)
     {
+        // Reject unsafe result paths before running any elevated action.
+        if (!IsSafeResultPath(resultPath))
+        {
+            Shutdown(1);
+            return;
+        }
+
         int exitCode = 1;
         string payload;
 
@@ -117,10 +124,83 @@ public partial class App : Application
             LoggingService.Instance.LogException("Elevation", "Elevated action failed.", ex);
         }
 
-        try { await File.WriteAllTextAsync(resultPath, payload); }
-        catch { /* parent reports missing result */ }
+        // Only write to the validated temp file created by the parent process.
+        await TryWriteResultAsync(resultPath, payload);
 
         Shutdown(exitCode);
+    }
+
+    /// <summary>
+    /// Accepts only a not-yet-existing result file named
+    /// nexus-elevated-&lt;32 hex chars&gt;.txt that sits directly in a temp
+    /// directory (the caller's temp root or a per-user AppData\Local\Temp).
+    /// </summary>
+    private static bool IsSafeResultPath(string resultPath)
+    {
+        try
+        {
+            var fullPath = Path.GetFullPath(resultPath);
+            var fileName = Path.GetFileName(fullPath);
+            const string prefix = "nexus-elevated-";
+            if (!fileName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                !fileName.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            var token = fileName.Substring(prefix.Length, fileName.Length - prefix.Length - 4);
+            if (token.Length != 32 || !token.All(Uri.IsHexDigit))
+                return false;
+
+            var directory = Path.GetDirectoryName(fullPath)?
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (string.IsNullOrEmpty(directory))
+                return false;
+
+            // Accept the current temp root, or another user's per-user temp
+            // directory when UAC elevates with different credentials.
+            var tempRoot = Path.GetFullPath(Path.GetTempPath())
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            var parts = directory.Split(
+                [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar],
+                StringSplitOptions.RemoveEmptyEntries);
+            var isUserTemp = parts.Length >= 3 &&
+                parts[^1].Equals("Temp", StringComparison.OrdinalIgnoreCase) &&
+                parts[^2].Equals("Local", StringComparison.OrdinalIgnoreCase) &&
+                parts[^3].Equals("AppData", StringComparison.OrdinalIgnoreCase);
+
+            if (!string.Equals(directory, tempRoot, StringComparison.OrdinalIgnoreCase) && !isUserTemp)
+                return false;
+
+            // CreateNew below also protects against a pre-created link/file.
+            return !File.Exists(fullPath) && !Directory.Exists(fullPath);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static async Task<bool> TryWriteResultAsync(string resultPath, string payload)
+    {
+        if (!IsSafeResultPath(resultPath))
+            return false;
+
+        try
+        {
+            await using var stream = new FileStream(
+                resultPath,
+                FileMode.CreateNew,
+                FileAccess.Write,
+                FileShare.None,
+                4096,
+                FileOptions.Asynchronous);
+            await using var writer = new StreamWriter(stream);
+            await writer.WriteAsync(payload);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     private static bool TryGetArg(string[] args, string name, out string value)
