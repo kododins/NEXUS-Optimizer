@@ -160,6 +160,16 @@ public sealed class SystemMonitorService : IDisposable
                 var productName    = key.GetValue("ProductName")?.ToString() ?? "";
                 var displayVersion = key.GetValue("DisplayVersion")?.ToString() ?? "";
                 var osVer = $"{Environment.OSVersion.Version.Major}.{Environment.OSVersion.Version.Minor}";
+
+                // Windows 11 keeps "Windows 10" in ProductName for compatibility;
+                // build 22000 and later is Windows 11.
+                if (Environment.OSVersion.Version.Build >= 22000)
+                {
+                    productName = string.IsNullOrEmpty(productName)
+                        ? "Windows 11"
+                        : productName.Replace("Windows 10", "Windows 11", StringComparison.OrdinalIgnoreCase);
+                }
+
                 return string.IsNullOrEmpty(displayVersion)
                     ? $"{productName} ({osVer})"
                     : $"{productName} {displayVersion} ({osVer})";

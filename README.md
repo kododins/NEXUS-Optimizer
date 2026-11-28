@@ -77,7 +77,8 @@ dotnet test NexusOptimizer.sln -c Release
 ```
 
 Tests create isolated folders under the current user's temp directory and clean
-them up afterwards. The suite does not empty the user's Recycle Bin.
+them up afterwards. The suite does not empty the user's Recycle Bin. The 1.0.0
+release is covered by 31 tests.
 
 ## Publish
 
@@ -101,6 +102,19 @@ Output is written to `dist\`:
 NexusOptimizer-v1.0.0-win-x64.zip
 NexusOptimizer-v1.0.0-win-x64.zip.sha256
 ```
+
+## Releases
+
+Release builds are self-contained and unsigned. Because the executable is not
+code-signed, Windows SmartScreen may show a warning on first launch; verify the
+downloaded archive against the published SHA256 checksum before running it:
+
+```powershell
+Get-FileHash .\NexusOptimizer-v1.0.0-win-x64.zip -Algorithm SHA256
+```
+
+Each release is produced from an annotated tag (for example `v1.0.0`) by
+`.github/workflows/release.yml`.
 
 ## Project layout
 

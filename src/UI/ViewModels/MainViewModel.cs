@@ -3,6 +3,7 @@
 
 using NexusOptimizer.Core.Helpers;
 using NexusOptimizer.Services;
+using System.Reflection;
 using System.Windows.Input;
 
 namespace NexusOptimizer.UI.ViewModels;
@@ -93,7 +94,23 @@ public sealed class MainViewModel : ViewModelBase
     }
 
     public string ElevationBadge => IsElevated ? "⚡ Administrator" : "🔒 Standard User";
-    public string AppVersion => "v1.0.0";
+
+    /// <summary>Version shown in the title bar, read from assembly metadata.</summary>
+    public string AppVersion { get; } = GetAppVersion();
+
+    private static string GetAppVersion()
+    {
+        var informational = typeof(MainViewModel).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion;
+
+        // Strip source-link build metadata such as "1.0.0+abc123".
+        var version = string.IsNullOrWhiteSpace(informational)
+            ? "1.0.0"
+            : informational.Split('+')[0];
+
+        return $"v{version}";
+    }
 
     // Navigation booleans for RadioButton IsChecked bindings
     public bool IsDashboard     => CurrentPage == NavigationPage.Dashboard;

@@ -4,7 +4,29 @@ All notable changes to NEXUS Optimizer are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0] - 2026-11-28
+
+First stable release: a self-contained, single-file `win-x64` build for
+Windows 10 and Windows 11, validated by 31 automated tests.
+
+### Added
+
+- Release packaging script (`scripts/publish.ps1`) that builds, tests,
+  publishes, creates a ZIP, and writes a SHA256 checksum.
+- GitHub Actions workflows for CI builds and tag-driven release packaging.
+- Repository documentation, screenshots, issue and pull request templates,
+  security policy, and code of conduct.
+- Explicit assembly metadata (`AssemblyVersion`, `FileVersion`,
+  `InformationalVersion`) for the 1.0.0 release.
+
+### Changed
+
+- The dashboard version now comes from assembly metadata instead of a
+  hardcoded string, so the UI cannot drift from the build.
+- Windows 11 is shown as "Windows 11" even though the registry product name
+  still reports "Windows 10".
+- Storage Sense is now "Open Storage Sense Settings", documented as opening
+  Settings rather than running cleanup, and marked non-destructive.
 
 ### Fixed
 
@@ -15,7 +37,9 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - The elevated helper only writes its result to a validated, newly created
   file in the current user's temp directory.
 - Corrected Disk Cleanup and Storage Sense descriptions to match their actual
-  behavior; Storage Sense now opens Settings instead of claiming to run cleanup.
+  behavior.
+
+Earlier milestone records (P0–P2) are kept below for project history.
 
 ## P2 — Engineering and release readiness
 
