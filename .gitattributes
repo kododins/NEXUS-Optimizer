@@ -1,0 +1,11 @@
+# Normalize line endings and keep binaries untouched.
+* text=auto eol=crlf
+
+# Cross-platform documentation and configuration use LF.
+*.md   text eol=lf
+*.yml  text eol=lf
+*.json text eol=lf
+
+*.ico  binary
+*.png  binary
+*.zip  binary

@@ -1,0 +1,197 @@
+<UserControl x:Class="NexusOptimizer.UI.Views.SystemToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <ScrollViewer Style="{StaticResource NexusScrollViewer}" Padding="28,26,28,28">
+        <StackPanel>
+            <!-- Page header -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="UTILITIES" Style="{StaticResource EyebrowText}"/>
+                    <TextBlock Text="System Tools" Style="{StaticResource HeadingXL}" Margin="0,5,0,0"/>
+                    <TextBlock Text="Quick access to built-in Windows utilities and diagnostic tools."
+                               Style="{StaticResource BodyText}" Margin="0,6,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1"
+                        Background="{StaticResource SurfaceSage}"
+                        CornerRadius="12"
+                        Padding="13,9"
+                        VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xEA18;" Style="{StaticResource IconGlyph}" FontSize="13" Margin="0,0,7,0"/>
+                        <TextBlock Text="OFFICIAL WINDOWS TOOLS"
+                                   FontFamily="{StaticResource TextFont}"
+                                   FontSize="9.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource SageDeep}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Quick launch -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                <StackPanel>
+                    <Grid Margin="0,0,0,16">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="34" Height="34" CornerRadius="11" Background="{StaticResource SurfaceSage}">
+                                <TextBlock Text="&#xE71D;"
+                                           Style="{StaticResource IconGlyph}"
+                                           FontSize="14"
+                                           Foreground="{StaticResource SageDeep}"/>
+                            </Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="QUICK LAUNCH" Style="{StaticResource LabelText}"/>
+                                <TextBlock Text="Open a familiar Windows utility in one click."
+                                           Style="{StaticResource CaptionText}"
+                                           Margin="0,1,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding Tools}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource SecondaryButton}"
+                                        Margin="0,0,8,8"
+                                        Padding="13,10"
+                                        Command="{Binding DataContext.LaunchToolCommand,
+                                                  RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding Name}"
+                                        ToolTip="{Binding Description}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="32" Height="32"
+                                                CornerRadius="10"
+                                                Background="{StaticResource SurfaceSage}">
+                                            <TextBlock Text="{Binding Icon}"
+                                                       FontFamily="{StaticResource IconFont}"
+                                                       FontSize="14"
+                                                       Foreground="{StaticResource SageDeep}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Name}"
+                                                   VerticalAlignment="Center"
+                                                   Margin="10,0,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Diagnostic commands -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                <StackPanel>
+                    <Grid Margin="0,0,0,4">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="34" Height="34" CornerRadius="11" Background="{StaticResource SurfaceTaupe}">
+                                <TextBlock Text="&#xE9D9;"
+                                           Style="{StaticResource IconGlyph}"
+                                           FontSize="14"
+                                           Foreground="{StaticResource AccentPurpleDim}"/>
+                            </Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="DIAGNOSTIC COMMANDS" Style="{StaticResource LabelText}"/>
+                                <TextBlock Text="Run a health check in a visible elevated window."
+                                           Style="{StaticResource CaptionText}"
+                                           Margin="0,1,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Style="{StaticResource BodyText}" FontSize="11.5" Margin="0,6,0,16">
+                        These commands require Administrator privileges. Every action is recorded in Activity Logs.
+                    </TextBlock>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource PrimaryButton}"
+                                Margin="0,0,12,0"
+                                Command="{Binding RunSfcCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="30" Height="30"
+                                        CornerRadius="9"
+                                        Background="#22FFFFFF"
+                                        Margin="0,0,10,0">
+                                    <TextBlock Text="&#xE721;"
+                                               FontFamily="{StaticResource IconFont}"
+                                               FontSize="13"
+                                               Foreground="{StaticResource TextOnAccent}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="SFC /scannow" FontWeight="SemiBold"/>
+                                    <TextBlock Text="System File Checker" FontSize="10" Opacity="0.78"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Command="{Binding RunDismCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="30" Height="30"
+                                        CornerRadius="9"
+                                        Background="{StaticResource SurfaceSage}"
+                                        Margin="0,0,10,0">
+                                    <TextBlock Text="&#xE9F5;"
+                                               FontFamily="{StaticResource IconFont}"
+                                               FontSize="13"
+                                               Foreground="{StaticResource SageDeep}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="DISM CheckHealth" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Windows Image Health" FontSize="10" Opacity="0.72"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- About panel -->
+            <Border Background="{StaticResource SurfaceSage}"
+                    CornerRadius="18"
+                    Padding="20"
+                    BorderBrush="{StaticResource SurfaceSageStrong}"
+                    BorderThickness="1"
+                    Margin="0,0,0,14">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="&#xE946;"
+                                   Style="{StaticResource IconGlyph}"
+                                   FontSize="13"
+                                   Foreground="{StaticResource SageDeep}"
+                                   Margin="0,0,7,0"/>
+                        <TextBlock Text="ABOUT SYSTEM TOOLS" Style="{StaticResource LabelText}"
+                                   Foreground="{StaticResource SageDeep}"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource TextPrimary}">
+                        NEXUS Optimizer only launches official Windows built-in tools. No hidden commands are executed.
+                        Every action is logged in the Activity Logs tab. SFC and DISM require Administrator privileges
+                        and open a visible elevated command window so you can review the output.
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Status -->
+            <Border Style="{StaticResource InsetPanel}" Padding="16,11">
+                <TextBlock Text="{Binding StatusText, FallbackValue='Ready.'}"
+                           Style="{StaticResource BodyText}"
+                           VerticalAlignment="Center"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
