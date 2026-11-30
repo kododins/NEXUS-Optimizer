@@ -33,6 +33,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - `AppInfo`, a single source for the display version and beta badge.
 - `logo.png` is embedded as a resource and shown unchanged in the shell.
 
+## [1.1.0] - 2026-11-30
+
+### Changed
+
+- Theme and user interface redesigned to Premium Warm Cream color scheme.
+
 ## [1.0.0] - 2026-11-28
 
 First stable release: a self-contained, single-file `win-x64` build for

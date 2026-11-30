@@ -1,10 +1,13 @@
-# NEXUS Optimizer
+# NEXUS Optimizer V1.1
 
 A Windows desktop optimization and cleanup utility built with WPF and .NET 8.
-NEXUS Optimizer focuses on transparent, reversible actions: every optimization
-explains what it changes, its side effects, and how to undo it.
+NEXUS Optimizer V1.1 features a complete visual redesign on a Premium Warm Cream
+design system: warm ivory, soft cream, natural beige, taupe, muted sage accents,
+soft rounded corners, layered shadows, and calm low-contrast typography. Every
+optimization action remains transparent and reversible — what it changes, its
+side effects, and how to undo it are still clearly documented.
 
-## Screenshots
+## Preview
 
 ### Dashboard
 
@@ -20,11 +23,14 @@ explains what it changes, its side effects, and how to undo it.
 
 ## Features
 
-- **Dashboard** — live CPU, RAM, and disk usage plus hardware and Windows details.
+- **Dashboard** — live CPU, RAM, and disk usage plus hardware and Windows details
+  in the V1.1 Warm Cream theme.
 - **System Cleaner** — scans user temp, Windows temp, thumbnail cache, and the
-  Recycle Bin. Protected personal and system paths are never touched.
+  Recycle Bin. Protected personal and system paths are never touched. Designed
+  for the V1.1 rounded-card aesthetic.
 - **Optimizations** — documented actions such as DNS cache flush, power-plan
-  switching, Disk Cleanup, Storage Sense, and Windows Maintenance.
+  switching, Disk Cleanup, Storage Sense, and Windows Maintenance, presented
+  in the V1.1 UI.
 - **System Tools** — shortcuts for Task Manager, Device Manager, Event Viewer,
   Services, Windows Update settings, and SFC/DISM health checks.
 - **Logs** — an in-app audit log mirrored to a dated local log file.
@@ -77,7 +83,7 @@ dotnet test NexusOptimizer.sln -c Release
 ```
 
 Tests create isolated folders under the current user's temp directory and clean
-them up afterwards. The suite does not empty the user's Recycle Bin. The current
+them up afterwards. The current suite does not empty the user's Recycle Bin. The current
 suite covers 33 tests.
 
 ## Publish
