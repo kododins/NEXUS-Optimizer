@@ -263,6 +263,11 @@ public sealed class CleanerService
                 }
                 catch (Exception ex)
                 {
+                    // Thumbnail cache DBs are frequently locked by Explorer. Skipping them
+                    // must never abort the rest of the category or surface as an error.
+                    if (IsThumbnailCacheFile(file))
+                        continue;
+
                     errors.Add($"Skip: {file} ({ex.Message})");
                 }
             }
@@ -278,6 +283,11 @@ public sealed class CleanerService
         // Measure before emptying so reported savings reflect reality.
         var (sizeBefore, itemsBefore) = QueryRecycleBin();
 
+        // Nothing to do: skip the Shell call entirely. Calling SHEmptyRecycleBin on an
+        // already-empty bin can return 0x8000FFFF (E_UNEXPECTED) on some systems.
+        if (itemsBefore == 0 && sizeBefore == 0)
+            return;
+
         // User confirmation is handled at the UI layer.
         int hr = SHEmptyRecycleBin(
             IntPtr.Zero,
@@ -288,6 +298,11 @@ public sealed class CleanerService
         {
             bytesFreed += sizeBefore;
             filesDeleted += itemsBefore;
+        }
+        else if (unchecked((uint)hr) == 0x8000FFFF)
+        {
+            // E_UNEXPECTED: bin reported empty / per-drive locked; nothing to reclaim.
+            // Treat as a benign no-op instead of surfacing an error to the user.
         }
         else
         {
@@ -384,6 +399,20 @@ public sealed class CleanerService
         if (r.Length == 0) return false;
         return path.Equals(r, StringComparison.OrdinalIgnoreCase) ||
                path.StartsWith(r + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsThumbnailCacheFile(string path)
+    {
+        try
+        {
+            var name = Path.GetFileName(path);
+            return name.StartsWith("thumbcache_", StringComparison.OrdinalIgnoreCase) &&
+                   name.EndsWith(".db", StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     private static string FormatBytes(long bytes)
