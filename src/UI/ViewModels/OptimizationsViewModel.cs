@@ -91,6 +91,7 @@ public sealed class OptimizationsViewModel : ViewModelBase
                 StatusText = elevated.Success
                     ? $"✓ {SelectedAction.Name} completed successfully (elevated)."
                     : $"✗ {SelectedAction.Name} failed: {elevated.Message}";
+                IsRunning = false;
                 return;
             }
 

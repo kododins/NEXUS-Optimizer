@@ -38,6 +38,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Theme and user interface redesigned to Premium Warm Cream color scheme.
+- Fixed DispatcherTimer overlap in Dashboard view model that could cause concurrent refresh operations.
+- Fixed IsRunning not being reset when optimization elevation path is taken, preventing command CanExecute from being permanently blocked.
 
 ## [1.0.0] - 2026-11-28
 

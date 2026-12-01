@@ -14,6 +14,7 @@ public sealed class DashboardViewModel : ViewModelBase, IDisposable
     private readonly LoggingService _log;
     private readonly DispatcherTimer _refreshTimer;
     private bool _disposed;
+    private bool _isRefreshing;
 
     private double _cpuUsage;
     private double _ramUsage;
@@ -34,36 +35,19 @@ public sealed class DashboardViewModel : ViewModelBase, IDisposable
         _log = log;
 
         _refreshTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
-        _refreshTimer.Tick += async (_, _) => await RefreshAsync();
+        _refreshTimer.Tick += RefreshTimer_Tick;
         StartMonitoring();
     }
 
-    public double CpuUsage    { get => _cpuUsage;    set => SetField(ref _cpuUsage, value); }
-    public double RamUsage    { get => _ramUsage;    set => SetField(ref _ramUsage, value); }
-    public double DiskUsage   { get => _diskUsage;   set => SetField(ref _diskUsage, value); }
-    public string CpuModel    { get => _cpuModel;    set => SetField(ref _cpuModel, value); }
-    public string GpuModel    { get => _gpuModel;    set => SetField(ref _gpuModel, value); }
-    public string WindowsVersion { get => _windowsVersion; set => SetField(ref _windowsVersion, value); }
-    public string Uptime      { get => _uptime;      set => SetField(ref _uptime, value); }
-    public string Architecture { get => _architecture; set => SetField(ref _architecture, value); }
-    public string RamDisplay  { get => _ramDisplay;  set => SetField(ref _ramDisplay, value); }
-    public string DiskDisplay { get => _diskDisplay; set => SetField(ref _diskDisplay, value); }
-    public string StatusText  { get => _statusText;  set => SetField(ref _statusText, value); }
-    public bool IsLoading     { get => _isLoading;   set => SetField(ref _isLoading, value); }
-
-    public string CpuUsageText   => $"{CpuUsage:F1}%";
-    public string RamUsageText   => $"{RamUsage:F1}%";
-    public string DiskUsageText  => $"{DiskUsage:F1}%";
-
-    public void StartMonitoring()
+    private void RefreshTimer_Tick(object? sender, EventArgs e)
     {
-        if (_disposed || _refreshTimer.IsEnabled) return;
-
-        _refreshTimer.Start();
-        _ = RefreshAsync(); // immediate first refresh
+        // Prevent overlapping refreshes — the timer fires on the UI thread.
+        if (_isRefreshing) return;
+        _isRefreshing = true;
+        _ = RefreshAsync(notifyError: true);
     }
 
-    private async Task RefreshAsync()
+    private async Task RefreshAsync(bool notifyError = false)
     {
         if (_disposed) return;
 
@@ -81,7 +65,12 @@ public sealed class DashboardViewModel : ViewModelBase, IDisposable
             if (_disposed) return;
 
             StatusText = $"Error: {ex.Message}";
-            _log.LogException("Dashboard", "System monitor refresh failed.", ex);
+            if (notifyError)
+                _log.LogException("Dashboard", "System monitor refresh failed.", ex);
+        }
+        finally
+        {
+            _isRefreshing = false;
         }
     }
 
@@ -102,6 +91,32 @@ public sealed class DashboardViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(RamUsageText));
         OnPropertyChanged(nameof(DiskUsageText));
     }
+
+    public void StartMonitoring()
+    {
+        if (_disposed || _refreshTimer.IsEnabled) return;
+
+        _refreshTimer.Start();
+        // Immediate first refresh; errors are swallowed so startup never blocks.
+        _ = RefreshAsync(notifyError: false);
+    }
+
+    public double CpuUsage    { get => _cpuUsage;    set => SetField(ref _cpuUsage, value); }
+    public double RamUsage    { get => _ramUsage;    set => SetField(ref _ramUsage, value); }
+    public double DiskUsage   { get => _diskUsage;   set => SetField(ref _diskUsage, value); }
+    public string CpuModel    { get => _cpuModel;    set => SetField(ref _cpuModel, value); }
+    public string GpuModel    { get => _gpuModel;    set => SetField(ref _gpuModel, value); }
+    public string WindowsVersion { get => _windowsVersion; set => SetField(ref _windowsVersion, value); }
+    public string Uptime      { get => _uptime;      set => SetField(ref _uptime, value); }
+    public string Architecture { get => _architecture; set => SetField(ref _architecture, value); }
+    public string RamDisplay  { get => _ramDisplay;  set => SetField(ref _ramDisplay, value); }
+    public string DiskDisplay { get => _diskDisplay; set => SetField(ref _diskDisplay, value); }
+    public string StatusText  { get => _statusText;  set => SetField(ref _statusText, value); }
+    public bool IsLoading     { get => _isLoading;   set => SetField(ref _isLoading, value); }
+
+    public string CpuUsageText   => $"{CpuUsage:F1}%";
+    public string RamUsageText   => $"{RamUsage:F1}%";
+    public string DiskUsageText  => $"{DiskUsage:F1}%";
 
     public void Dispose()
     {
