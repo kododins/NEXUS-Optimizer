@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- ═══════════════════════════════════════════════
-         NEXUS Optimizer V1.1 — Soft UI Controls
+         NEXUS Optimizer — Soft UI Controls
          Rounded surfaces, warm washes, restrained motion.
     ══════════════════════════════════════════════════ -->
 
@@ -31,15 +31,15 @@
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
                                             <Border x:Name="ThumbSurface"
-                                                    Background="#C9BFAC"
+                                                    Background="{DynamicResource ScrollbarThumbBrush}"
                                                     CornerRadius="4"
                                                     Margin="1"/>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="ThumbSurface" Property="Background" Value="#AB9D86"/>
+                                                    <Setter TargetName="ThumbSurface" Property="Background" Value="{DynamicResource ScrollbarThumbHoverBrush}"/>
                                                 </Trigger>
                                                 <Trigger Property="IsDragging" Value="True">
-                                                    <Setter TargetName="ThumbSurface" Property="Background" Value="#8E8069"/>
+                                                    <Setter TargetName="ThumbSurface" Property="Background" Value="{DynamicResource ScrollbarThumbPressedBrush}"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -80,8 +80,8 @@
 
     <!-- ── Buttons ─────────────────────────────────── -->
     <Style x:Key="PrimaryButton" TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource SageGradient}"/>
-        <Setter Property="Foreground" Value="{StaticResource TextOnAccent}"/>
+        <Setter Property="Background" Value="{DynamicResource SageGradient}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccent}"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
@@ -90,7 +90,7 @@
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-        <Setter Property="Effect" Value="{StaticResource ButtonShadow}"/>
+        <Setter Property="Effect" Value="{DynamicResource ButtonShadow}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -103,7 +103,7 @@
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="12"/>
                         <Border x:Name="HoverWash"
-                                Background="#18FFFFFF"
+                                Background="{DynamicResource ButtonHoverOverlayBrush}"
                                 CornerRadius="12"
                                 Opacity="0"/>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
@@ -162,9 +162,9 @@
 
     <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource SageDeep}"/>
+        <Setter Property="Foreground" Value="{DynamicResource SageDeep}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderStrong}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrong}"/>
         <Setter Property="Effect" Value="{x:Null}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -178,7 +178,7 @@
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="12"/>
                         <Border x:Name="HoverWash"
-                                Background="{StaticResource SageWash}"
+                                Background="{DynamicResource SageWash}"
                                 CornerRadius="12"
                                 Opacity="0"/>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
@@ -237,27 +237,20 @@
 
     <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
         <Setter Property="Padding" Value="14,9"/>
     </Style>
 
     <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-        <Setter Property="Background">
-            <Setter.Value>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#FFC07B63" Offset="0"/>
-                    <GradientStop Color="#FFA8604A" Offset="1"/>
-                </LinearGradientBrush>
-            </Setter.Value>
-        </Setter>
-        <Setter Property="Foreground" Value="{StaticResource TextOnAccent}"/>
+        <Setter Property="Background" Value="{DynamicResource DangerGradient}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccent}"/>
     </Style>
 
     <Style x:Key="IconButton" TargetType="Button">
         <Setter Property="Width" Value="36"/>
         <Setter Property="Height" Value="36"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
         <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -270,11 +263,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource SageWash}"/>
-                            <Setter Property="Foreground" Value="{StaticResource SageDeep}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SageWash}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SageDeep}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource SageWashStrong}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SageWashStrong}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -285,7 +278,7 @@
     <!-- ── Sidebar navigation ─────────────────────── -->
     <Style x:Key="NavButton" TargetType="RadioButton">
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
@@ -306,11 +299,11 @@
                         </Border.RenderTransform>
                         <Grid>
                             <Border x:Name="HoverWash"
-                                    Background="{StaticResource SageWash}"
+                                    Background="{DynamicResource SageWash}"
                                     CornerRadius="12"
                                     Opacity="0"/>
                             <Border x:Name="ActiveWash"
-                                    Background="{StaticResource SageWashStrong}"
+                                    Background="{DynamicResource SageWashStrong}"
                                     CornerRadius="12"
                                     Opacity="0"/>
                             <Grid Margin="{TemplateBinding Padding}">
@@ -322,7 +315,7 @@
                                         Width="3"
                                         Height="18"
                                         CornerRadius="2"
-                                        Background="{StaticResource AccentGradient}"
+                                        Background="{DynamicResource AccentGradient}"
                                         Opacity="0"
                                         RenderTransformOrigin="0.5,0.5"
                                         VerticalAlignment="Center">
@@ -338,7 +331,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -359,7 +352,7 @@
                             </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource SageDeep}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SageDeep}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -400,12 +393,12 @@
 
     <!-- ── Cards ───────────────────────────────────── -->
     <Style x:Key="Card" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource CardGradient}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource CardGradient}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="20"/>
         <Setter Property="Padding" Value="22"/>
-        <Setter Property="Effect" Value="{StaticResource SoftShadow}"/>
+        <Setter Property="Effect" Value="{DynamicResource SoftShadow}"/>
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
         <Setter Property="RenderTransform">
             <Setter.Value>
@@ -443,12 +436,12 @@
     </Style>
 
     <Style x:Key="AccentCard" TargetType="Border" BasedOn="{StaticResource Card}">
-        <Setter Property="BorderBrush" Value="{StaticResource SurfaceSageStrong}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource SurfaceSageStrong}"/>
     </Style>
 
     <Style x:Key="InsetPanel" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource BackgroundElevated}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderSoft}"/>
+        <Setter Property="Background" Value="{DynamicResource BackgroundElevated}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSoft}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="14"/>
         <Setter Property="Padding" Value="16"/>
@@ -457,8 +450,8 @@
     <!-- ── Progress bar ────────────────────────────── -->
     <Style x:Key="NexusProgressBar" TargetType="ProgressBar">
         <Setter Property="Height" Value="8"/>
-        <Setter Property="Background" Value="{StaticResource SurfaceMuted}"/>
-        <Setter Property="Foreground" Value="{StaticResource AccentGradient}"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceMuted}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentGradient}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -486,7 +479,7 @@
 
     <!-- ── Check box ───────────────────────────────── -->
     <Style x:Key="NexusCheckBox" TargetType="CheckBox">
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Margin" Value="0,2"/>
@@ -503,13 +496,13 @@
                         <Border x:Name="Box"
                                 Width="20" Height="20"
                                 CornerRadius="6"
-                                Background="{StaticResource BackgroundElevated}"
-                                BorderBrush="{StaticResource BorderStrong}"
+                                Background="{DynamicResource BackgroundElevated}"
+                                BorderBrush="{DynamicResource BorderStrong}"
                                 BorderThickness="1.4"
                                 VerticalAlignment="Center">
                             <Path x:Name="CheckMark"
                                   Data="M 1,5 L 4.4,8.2 L 11,1.2"
-                                  Stroke="{StaticResource TextOnAccent}"
+                                  Stroke="{DynamicResource TextOnAccent}"
                                   StrokeThickness="1.9"
                                   StrokeStartLineCap="Round"
                                   StrokeEndLineCap="Round"
@@ -532,11 +525,11 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Sage}"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Sage}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Box" Property="Background" Value="{StaticResource SageGradient}"/>
-                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Sage}"/>
+                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource SageGradient}"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Sage}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -580,7 +573,7 @@
     <Style x:Key="NexusListView" TargetType="ListView">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
@@ -591,7 +584,7 @@
 
     <Style x:Key="NexusListViewItem" TargetType="ListViewItem">
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Padding" Value="10,7"/>
         <Setter Property="Margin" Value="2,1"/>
@@ -608,10 +601,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource SageWash}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SageWash}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource SageWashStrong}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SageWashStrong}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -621,7 +614,7 @@
 
     <Style x:Key="NexusGridViewItem" TargetType="ListViewItem">
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -638,10 +631,10 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource SageWash}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SageWash}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource SageWashStrong}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SageWashStrong}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -650,8 +643,8 @@
     </Style>
 
     <Style x:Key="NexusGridViewColumnHeader" TargetType="GridViewColumnHeader">
-        <Setter Property="Background" Value="{StaticResource SurfaceMuted}"/>
-        <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceMuted}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Padding" Value="12,8"/>
         <Setter Property="Margin" Value="2,2"/>
@@ -677,7 +670,7 @@
     <!-- Minimal, borderless column header that aligns exactly with cells. -->
     <Style x:Key="NexusColumnHeaderPlain" TargetType="GridViewColumnHeader">
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextMuted}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Padding" Value="6,8"/>
         <Setter Property="Margin" Value="0"/>
@@ -715,15 +708,15 @@
 
     <!-- ── Text input ──────────────────────────────── -->
     <Style x:Key="NexusTextBox" TargetType="TextBox">
-        <Setter Property="Background" Value="{StaticResource BackgroundElevated}"/>
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource BackgroundElevated}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="14,10"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="13"/>
-        <Setter Property="CaretBrush" Value="{StaticResource SageDeep}"/>
-        <Setter Property="SelectionBrush" Value="{StaticResource SageWashStrong}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource SageDeep}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource SageWashStrong}"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -740,7 +733,7 @@
                                           Background="Transparent"/>
                             <TextBlock x:Name="Watermark"
                                        Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
-                                       Foreground="{StaticResource TextMuted}"
+                                       Foreground="{DynamicResource TextMuted}"
                                        FontFamily="{StaticResource TextFont}"
                                        FontSize="13"
                                        VerticalAlignment="Center"
@@ -753,8 +746,8 @@
                             <Setter TargetName="Watermark" Property="Visibility" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Sage}"/>
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource Cream}"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Sage}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource InputFocusBackground}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Opacity" Value="0.55"/>
@@ -769,7 +762,7 @@
 
     <!-- ── Combo box ───────────────────────────────── -->
     <Style x:Key="NexusComboBoxItem" TargetType="ComboBoxItem">
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Padding" Value="12,8"/>
@@ -786,11 +779,11 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource SageWash}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SageWash}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource SageWashStrong}"/>
-                            <Setter Property="Foreground" Value="{StaticResource SageDeep}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SageWashStrong}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SageDeep}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -801,9 +794,9 @@
     <Style TargetType="ComboBoxItem" BasedOn="{StaticResource NexusComboBoxItem}"/>
 
     <Style x:Key="NexusComboBox" TargetType="ComboBox">
-        <Setter Property="Background" Value="{StaticResource BackgroundElevated}"/>
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource BackgroundElevated}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="14,9"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
@@ -830,7 +823,7 @@
                                                   IsHitTestVisible="False"/>
                                 <Path x:Name="Arrow"
                                       Data="M 0,0 L 4.5,4.5 L 9,0"
-                                      Stroke="{StaticResource TextMuted}"
+                                      Stroke="{DynamicResource TextMuted}"
                                       StrokeThickness="1.6"
                                       StrokeStartLineCap="Round"
                                       StrokeEndLineCap="Round"
@@ -863,15 +856,15 @@
                                AllowsTransparency="True"
                                Focusable="False"
                                PopupAnimation="Fade">
-                            <Border Background="{StaticResource DialogGradient}"
-                                    BorderBrush="{StaticResource BorderBrush}"
+                            <Border Background="{DynamicResource DialogGradient}"
+                                    BorderBrush="{DynamicResource BorderBrush}"
                                     BorderThickness="1"
                                     CornerRadius="12"
                                     Padding="4"
                                     Margin="0,6,0,0"
                                     MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                    Effect="{StaticResource LiftedShadow}">
+                                    Effect="{DynamicResource LiftedShadow}">
                                 <ScrollViewer VerticalScrollBarVisibility="Auto"
                                               HorizontalScrollBarVisibility="Disabled">
                                     <ItemsPresenter/>
@@ -881,10 +874,10 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Sage}"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Sage}"/>
                         </Trigger>
                         <Trigger Property="IsDropDownOpen" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Sage}"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Sage}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -923,7 +916,7 @@
     <Style x:Key="NexusSeparator" TargetType="Separator">
         <Setter Property="Height" Value="1"/>
         <Setter Property="Margin" Value="16,6"/>
-        <Setter Property="Background" Value="{StaticResource BorderSoft}"/>
+        <Setter Property="Background" Value="{DynamicResource BorderSoft}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Separator">
@@ -935,9 +928,9 @@
 
     <!-- ── Tooltip ─────────────────────────────────── -->
     <Style TargetType="ToolTip">
-        <Setter Property="Background" Value="{StaticResource DialogGradient}"/>
-        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource DialogGradient}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="12,8"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
@@ -951,7 +944,7 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="10"
                             Padding="{TemplateBinding Padding}"
-                            Effect="{StaticResource LiftedShadow}">
+                            Effect="{DynamicResource LiftedShadow}">
                         <ContentPresenter/>
                     </Border>
                 </ControlTemplate>

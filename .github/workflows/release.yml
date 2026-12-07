@@ -61,7 +61,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: NEXUS Optimizer V1.1 Beta
+          name: NEXUS Optimizer V1.2 Beta
           prerelease: true
           fail_on_unmatched_files: true
           files: |

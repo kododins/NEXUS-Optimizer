@@ -36,3 +36,9 @@ public sealed class SystemInfo
             : $"{bytes / mb:F0} MB";
     }
 }
+
+public sealed record PhysicalMemoryInfo(
+    ulong TotalBytes,
+    ulong UsedBytes,
+    ulong AvailableBytes,
+    double UsagePercent);

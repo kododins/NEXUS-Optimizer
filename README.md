@@ -1,11 +1,11 @@
-# NEXUS Optimizer V1.1 Beta
+# NEXUS Optimizer V1.2 Beta
 
 A Windows desktop optimization and cleanup utility built with WPF and .NET 8.
-NEXUS Optimizer V1.1 Beta features a complete visual redesign on a Premium Warm
-Cream design system: warm ivory, soft cream, natural beige, taupe, muted sage
-accents, soft rounded corners, layered shadows, and calm low-contrast
-typography. Every optimization action remains transparent and reversible — what
-it changes, its side effects, and how to undo it are still clearly documented.
+V1.2 adds a Memory Manager for live RAM readings and user-controlled current-
+process working-set trimming, configurable memory alerts, runtime theme and
+language selection, and English/Turkish interface resources. The Light theme
+retains the Premium Warm Cream design system. Optimization actions remain
+documented with their effects, side effects, and reversal guidance.
 
 ## Preview
 
@@ -23,17 +23,27 @@ it changes, its side effects, and how to undo it are still clearly documented.
 
 ## Features
 
-- **Dashboard** — live CPU, RAM, and disk usage plus hardware and Windows details
-  in the V1.1 Beta Warm Cream theme.
+- **Dashboard** — live CPU, RAM, and disk usage plus hardware and Windows details.
 - **System Cleaner** — scans user temp, Windows temp, thumbnail cache, and the
-  Recycle Bin. Protected personal and system paths are never touched. Designed
-  for the V1.1 Beta rounded-card aesthetic.
+  Recycle Bin. Protected personal and system paths are never touched.
 - **Optimizations** — documented actions such as DNS cache flush, power-plan
-  switching, Disk Cleanup, Storage Sense, and Windows Maintenance, presented
-  in the V1.1 Beta UI.
+  switching, Disk Cleanup, Storage Sense, and Windows Maintenance.
+- **Memory Manager** — periodically displays total, used, available, and cached
+  physical memory with a live usage chart. Cached memory is reported from
+  Windows memory performance counters and may be unavailable on some systems.
+- **Manual memory cleanup** — after confirmation, asks Windows to trim only the
+  NEXUS Optimizer process working set. Before/after measurements and the result
+  are shown and logged; this does not clear the system standby list or promise
+  permanently freed RAM.
+- **Automatic memory alerts** — optional monitoring with configurable interval
+  and warning/critical thresholds. It observes and notifies; it never cleans
+  memory automatically.
+- **Appearance and language** — choose Light, Dark, or System (follows the
+  Windows app appearance preference) and English or Türkçe. Changes apply at
+  runtime and preferences persist across restarts.
 - **System Tools** — shortcuts for Task Manager, Device Manager, Event Viewer,
   Services, Windows Update settings, and SFC/DISM health checks.
-- **Logs** — an in-app audit log mirrored to a dated local log file.
+- **Activity Logs** — an in-app audit log mirrored to a dated local log file.
 - **Elevation** — actions that require Administrator rights relaunch through UAC
   and report their result back to the main window.
 
@@ -48,6 +58,8 @@ it changes, its side effects, and how to undo it are still clearly documented.
   aborting the operation.
 - Emptying the Recycle Bin requires explicit confirmation.
 - Destructive optimization actions are labelled and confirmed before running.
+- Memory cleanup requires confirmation and only attempts to trim this app's
+  working set; automatic monitoring never performs cleanup.
 - All processing is local. There is no telemetry or remote logging.
 
 ## Requirements
@@ -74,17 +86,17 @@ src\bin\Release\net8.0-windows\win-x64\NexusOptimizer.exe
 
 ## Test
 
-The test project references the real application project and exercises the
-cleaner, optimization service, models, logging, DI composition, and UI-free
-navigation logic.
+The test project references the real application project and exercises cleaner
+safety, optimization behavior, memory measurement and cleanup logic, monitoring
+alerts, settings persistence, theme and localization services, DI composition,
+and navigation-related behavior.
 
 ```powershell
 dotnet test NexusOptimizer.sln -c Release
 ```
 
-Tests create isolated folders under the current user's temp directory and clean
-them up afterwards. The current suite does not empty the user's Recycle Bin. The current
-suite covers 33 tests.
+The verified suite contains 67 tests. Tests that use temporary folders clean
+them up afterwards; automated tests do not empty the user's Recycle Bin.
 
 ## Publish
 
@@ -105,8 +117,8 @@ ZIP, and writes a SHA256 checksum:
 Output is written to `dist\`:
 
 ```text
-NexusOptimizer-v1.1.0-beta-win-x64.zip
-NexusOptimizer-v1.1.0-beta-win-x64.zip.sha256
+NexusOptimizer-v1.2.0-beta-win-x64.zip
+NexusOptimizer-v1.2.0-beta-win-x64.zip.sha256
 ```
 
 ## Releases
@@ -116,11 +128,11 @@ code-signed, Windows SmartScreen may show a warning on first launch; verify the
 downloaded archive against the published SHA256 checksum before running it:
 
 ```powershell
-Get-FileHash .\NexusOptimizer-v1.1.0-beta-win-x64.zip -Algorithm SHA256
+Get-FileHash .\NexusOptimizer-v1.2.0-beta-win-x64.zip -Algorithm SHA256
 ```
 
-Each release is produced from an annotated tag (for example `v1.1.0-beta`) by
-`.github/workflows/release.yml`.
+Each release is produced from a tag matching the project version (for example
+`v1.2.0-beta`) by `.github/workflows/release.yml`.
 
 ## Project layout
 
@@ -140,11 +152,13 @@ src\
     Models\                Cleaner, optimization, log, and system models
   Optimizations\           Documented Windows optimization actions
   Services\                Logging, elevation, and system-tool services
-  SystemMonitor\           Real OS performance counters and WMI data
+  SystemMonitor\           Memory statistics, Windows counters, and WMI data
   UI\
     ViewModels\            Page and window view models
     Views\                 WPF views and window
-    Styles\                Colors, typography, and controls
+    Styles\                Typography and shared controls
+    Themes\                Light/Dark resources and theme manager
+    Localization\          English/Turkish resources and localization service
 tests\NexusOptimizer.Tests\ xUnit test project
 ```
 

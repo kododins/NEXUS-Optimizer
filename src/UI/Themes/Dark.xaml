@@ -1,0 +1,127 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/NexusOptimizer;component/UI/Themes/Light.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Color x:Key="BackgroundDeepColor">#FF171A18</Color>
+    <Color x:Key="BackgroundDarkColor">#FF1E231F</Color>
+    <Color x:Key="BackgroundCardColor">#FF272D28</Color>
+    <Color x:Key="BackgroundSidebarColor">#FF202622</Color>
+    <Color x:Key="BackgroundElevatedColor">#FF303731</Color>
+    <Color x:Key="SurfaceMutedColor">#FF363D37</Color>
+    <Color x:Key="SurfaceSageColor">#FF303C33</Color>
+    <Color x:Key="SurfaceSageStrongColor">#FF3B4B3D</Color>
+    <Color x:Key="SurfaceSandColor">#FF40392D</Color>
+    <Color x:Key="SurfaceRoseColor">#FF48332F</Color>
+    <Color x:Key="SurfaceTaupeColor">#FF3B362E</Color>
+    <Color x:Key="AccentBlueColor">#FF88A68D</Color>
+    <Color x:Key="AccentBlueDimColor">#FF718D77</Color>
+    <Color x:Key="AccentPurpleColor">#FFC1A881</Color>
+    <Color x:Key="AccentPurpleDimColor">#FFA98D68</Color>
+    <Color x:Key="AccentGlowColor">#3388A68D</Color>
+    <Color x:Key="SageColor">#FF88A68D</Color>
+    <Color x:Key="SageTextColor">#FF88A68D</Color>
+    <Color x:Key="SageDeepColor">#FFBDCCB8</Color>
+    <Color x:Key="SageSoftColor">#FF344438</Color>
+    <Color x:Key="TaupeColor">#FFC1A881</Color>
+    <Color x:Key="SandColor">#FFD6B77F</Color>
+    <Color x:Key="CreamColor">#FFF9F2E6</Color>
+    <Color x:Key="InputFocusBackgroundColor">#FF363D37</Color>
+    <Color x:Key="SuccessColor">#FF91B18C</Color>
+    <Color x:Key="WarningColor">#FFD8B16B</Color>
+    <Color x:Key="ErrorColor">#FFD98C74</Color>
+    <Color x:Key="InfoColor">#FF92AEB9</Color>
+    <Color x:Key="TextPrimaryColor">#FFF3EFE6</Color>
+    <Color x:Key="TextSecondaryColor">#FFC2BBAE</Color>
+    <Color x:Key="TextMutedColor">#FF969083</Color>
+    <Color x:Key="TextOnAccentColor">#FFF4F3E9</Color>
+    <Color x:Key="BorderColor">#FF414941</Color>
+    <Color x:Key="BorderSoftColor">#FF343B35</Color>
+    <Color x:Key="BorderStrongColor">#FF596259</Color>
+    <Color x:Key="BorderAccentColor">#FF88A68D</Color>
+
+    <SolidColorBrush x:Key="BackgroundDeep" Color="{StaticResource BackgroundDeepColor}"/>
+    <SolidColorBrush x:Key="BackgroundDark" Color="{StaticResource BackgroundDarkColor}"/>
+    <SolidColorBrush x:Key="BackgroundCard" Color="{StaticResource BackgroundCardColor}"/>
+    <SolidColorBrush x:Key="BackgroundSidebar" Color="{StaticResource BackgroundSidebarColor}"/>
+    <SolidColorBrush x:Key="BackgroundElevated" Color="{StaticResource BackgroundElevatedColor}"/>
+    <SolidColorBrush x:Key="SurfaceMuted" Color="{StaticResource SurfaceMutedColor}"/>
+    <SolidColorBrush x:Key="SurfaceSage" Color="{StaticResource SurfaceSageColor}"/>
+    <SolidColorBrush x:Key="SurfaceSageStrong" Color="{StaticResource SurfaceSageStrongColor}"/>
+    <SolidColorBrush x:Key="SurfaceSand" Color="{StaticResource SurfaceSandColor}"/>
+    <SolidColorBrush x:Key="SurfaceRose" Color="{StaticResource SurfaceRoseColor}"/>
+    <SolidColorBrush x:Key="SurfaceTaupe" Color="{StaticResource SurfaceTaupeColor}"/>
+    <SolidColorBrush x:Key="AccentBlue" Color="{StaticResource AccentBlueColor}"/>
+    <SolidColorBrush x:Key="AccentBlueDim" Color="{StaticResource AccentBlueDimColor}"/>
+    <SolidColorBrush x:Key="AccentPurple" Color="{StaticResource AccentPurpleColor}"/>
+    <SolidColorBrush x:Key="AccentPurpleDim" Color="{StaticResource AccentPurpleDimColor}"/>
+    <SolidColorBrush x:Key="AccentGlow" Color="{StaticResource AccentGlowColor}"/>
+    <SolidColorBrush x:Key="Sage" Color="{StaticResource SageColor}"/>
+    <SolidColorBrush x:Key="SageText" Color="{StaticResource SageTextColor}"/>
+    <SolidColorBrush x:Key="SageDeep" Color="{StaticResource SageDeepColor}"/>
+    <SolidColorBrush x:Key="SageSoft" Color="{StaticResource SageSoftColor}"/>
+    <SolidColorBrush x:Key="Taupe" Color="{StaticResource TaupeColor}"/>
+    <SolidColorBrush x:Key="Sand" Color="{StaticResource SandColor}"/>
+    <SolidColorBrush x:Key="Cream" Color="{StaticResource CreamColor}"/>
+    <SolidColorBrush x:Key="InputFocusBackground" Color="{StaticResource InputFocusBackgroundColor}"/>
+    <SolidColorBrush x:Key="TextOnAccent" Color="{StaticResource TextOnAccentColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextMuted" Color="{StaticResource TextMutedColor}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="BorderSoft" Color="{StaticResource BorderSoftColor}"/>
+    <SolidColorBrush x:Key="BorderStrong" Color="{StaticResource BorderStrongColor}"/>
+    <SolidColorBrush x:Key="BorderAccent" Color="{StaticResource BorderAccentColor}"/>
+    <SolidColorBrush x:Key="SageWash" Color="#3388A68D"/>
+    <SolidColorBrush x:Key="SageWashStrong" Color="#4488A68D"/>
+    <SolidColorBrush x:Key="TaupeWash" Color="#33C1A881"/>
+    <SolidColorBrush x:Key="SandWash" Color="#33D6B77F"/>
+    <SolidColorBrush x:Key="RoseWash" Color="#33D98C74"/>
+    <SolidColorBrush x:Key="CreamWash" Color="#33F9F2E6"/>
+    <SolidColorBrush x:Key="TitleBarBrush" Color="#FF252B26"/>
+    <SolidColorBrush x:Key="ScrollbarThumbBrush" Color="#FF667067"/>
+    <SolidColorBrush x:Key="ScrollbarThumbHoverBrush" Color="#FF849184"/>
+    <SolidColorBrush x:Key="ScrollbarThumbPressedBrush" Color="#FFA0B09F"/>
+    <SolidColorBrush x:Key="ButtonHoverOverlayBrush" Color="#18FFFFFF"/>
+    <SolidColorBrush x:Key="WindowBorderBrush" Color="#556C766A"/>
+    <SolidColorBrush x:Key="SubtleOverlayBrush" Color="#12FFFFFF"/>
+
+    <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#FF78927C" Offset="0"/>
+        <GradientStop Color="#FFA08B69" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SageGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF78927C" Offset="0"/>
+        <GradientStop Color="#FF526B57" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SidebarGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF252C27" Offset="0"/>
+        <GradientStop Color="#FF1E241F" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="CardGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF2C332D" Offset="0"/>
+        <GradientStop Color="#FF252B26" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="WindowGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF252B26" Offset="0"/>
+        <GradientStop Color="#FF1D231F" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DialogGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF303731" Offset="0"/>
+        <GradientStop Color="#FF272D28" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DangerGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFC07862" Offset="0"/>
+        <GradientStop Color="#FF9D5947" Offset="1"/>
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="SoftShadow" Color="#FF000000" BlurRadius="18" ShadowDepth="0" Opacity="0.22" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="LiftedShadow" Color="#FF000000" BlurRadius="28" ShadowDepth="4" Opacity="0.32" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="WindowShadow" Color="#FF000000" BlurRadius="34" ShadowDepth="6" Opacity="0.48" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="ButtonShadow" Color="#FF000000" BlurRadius="14" ShadowDepth="3" Opacity="0.28" RenderingBias="Quality"/>
+</ResourceDictionary>

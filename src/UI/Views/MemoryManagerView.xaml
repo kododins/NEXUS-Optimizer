@@ -1,0 +1,263 @@
+<UserControl x:Class="NexusOptimizer.UI.Views.MemoryManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <ScrollViewer Style="{StaticResource NexusScrollViewer}" Padding="28,26,28,28">
+        <StackPanel>
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Memory.Eyebrow}" Style="{StaticResource EyebrowText}"/>
+                    <TextBlock Text="{DynamicResource Memory.Title}" Style="{StaticResource HeadingXL}" Margin="0,5,0,0"/>
+                    <TextBlock Text="{DynamicResource Memory.Description}"
+                               Style="{StaticResource BodyText}" Margin="0,6,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1"
+                        Background="{DynamicResource SurfaceSand}"
+                        CornerRadius="12"
+                        Padding="13,9"
+                        VerticalAlignment="Top">
+                    <TextBlock Text="{DynamicResource Memory.Live}"
+                               FontFamily="{StaticResource TextFont}"
+                               FontSize="9.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondary}"
+                               VerticalAlignment="Center"/>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Memory.Overview}" Style="{StaticResource LabelText}"/>
+                        <TextBlock Text="{Binding UsagePercentText}"
+                                   Style="{StaticResource MetricValue}"
+                                   FontSize="30"
+                                   Margin="0,5,0,0"/>
+                        <TextBlock Text="{Binding StatusText}"
+                                   Style="{StaticResource CaptionText}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1"
+                            Background="{DynamicResource SurfaceSage}"
+                            CornerRadius="14"
+                            Padding="18,12"
+                            VerticalAlignment="Center">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Memory.TotalRam}" Style="{StaticResource LabelText}"/>
+                            <TextBlock Text="{Binding TotalMemoryText}"
+                                       FontFamily="{StaticResource DisplayFont}"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource SageDeep}"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <UniformGrid Columns="3" Margin="0,0,0,14">
+                <Border Style="{StaticResource Card}" Margin="0,0,8,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Memory.Used}" Style="{StaticResource LabelText}"/>
+                        <TextBlock Text="{Binding UsedMemoryText}"
+                                   FontFamily="{StaticResource DisplayFont}"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SageDeep}"
+                                   Margin="0,8,0,2"/>
+                        <TextBlock Text="{DynamicResource Memory.UsedCaption}" Style="{StaticResource CaptionText}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,8,0" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Memory.Available}" Style="{StaticResource LabelText}"/>
+                        <TextBlock Text="{Binding AvailableMemoryText}"
+                                   FontFamily="{StaticResource DisplayFont}"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SageDeep}"
+                                   Margin="0,8,0,2"/>
+                        <TextBlock Text="{DynamicResource Memory.AvailableCaption}" Style="{StaticResource CaptionText}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Memory.Cached}" Style="{StaticResource LabelText}"/>
+                        <TextBlock Text="{Binding CachedMemoryText}"
+                                   FontFamily="{StaticResource TextFont}"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   Margin="0,8,0,2"/>
+                        <TextBlock Text="{Binding CachedMemoryStatusText}" Style="{StaticResource CaptionText}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Memory.Chart}" Style="{StaticResource LabelText}"/>
+                        <Border Style="{StaticResource InsetPanel}"
+                                Height="100"
+                                Margin="0,12,0,0"
+                                Padding="8">
+                            <Grid>
+                                <ItemsControl ItemsSource="{Binding MemoryHistory}"
+                                              VerticalAlignment="Stretch">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="40"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Height="{Binding BarHeight}"
+                                                    VerticalAlignment="Bottom"
+                                                    Margin="1,0"
+                                                    Background="{DynamicResource SageGradient}"
+                                                    CornerRadius="3,3,0,0"
+                                                    ToolTip="{Binding ToolTip}"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="{DynamicResource Memory.Chart.Collecting}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasMemorySamples}" Value="False">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Memory.Monitoring}" Style="{StaticResource LabelText}"/>
+                        <TextBlock Text="{DynamicResource Memory.Monitoring.StatusLabel}"
+                                   Style="{StaticResource HeadingMedium}"
+                                   Margin="0,10,0,0"/>
+                        <TextBlock Text="{Binding MonitoringStatusText}"
+                                   Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,5,0,8"/>
+                        <CheckBox Content="{DynamicResource Memory.Monitoring.Enable}"
+                                  IsChecked="{Binding IsAutomaticMonitoringEnabled, Mode=TwoWay}"
+                                  Style="{StaticResource NexusCheckBox}"
+                                  Margin="0,0,0,10"/>
+                        <TextBlock Text="{DynamicResource Memory.Monitoring.Interval}" Style="{StaticResource CaptionText}"/>
+                        <ComboBox ItemsSource="{Binding MonitoringIntervalOptions}"
+                                  SelectedItem="{Binding MonitoringIntervalSeconds, Mode=TwoWay}"
+                                  ItemStringFormat="{DynamicResource Memory.Interval.Format}"
+                                  Style="{StaticResource NexusComboBox}"
+                                  Margin="0,4,0,10"/>
+                        <TextBlock Text="{Binding WarningThresholdText}" Style="{StaticResource CaptionText}"/>
+                        <Slider Minimum="50"
+                                Maximum="99"
+                                TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding WarningThresholdPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}"
+                                Foreground="{DynamicResource SageDeep}"
+                                Margin="0,0,0,7"/>
+                        <TextBlock Text="{Binding CriticalThresholdText}" Style="{StaticResource CaptionText}"/>
+                        <Slider Minimum="{Binding MinimumCriticalThresholdPercent}"
+                                Maximum="100"
+                                TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding CriticalThresholdPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=250}"
+                                Foreground="{DynamicResource SageDeep}"
+                                Margin="0,0,0,10"/>
+                        <TextBlock Text="{DynamicResource Memory.Alert.Latest}" Style="{StaticResource HeadingMedium}"/>
+                        <Border Style="{StaticResource InsetPanel}" Padding="10" Margin="0,6,0,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding LatestAlertText}"
+                                           Style="{StaticResource CaptionText}"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding LatestAlertTimestampText}"
+                                           Style="{StaticResource CaptionText}"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="{Binding SettingsPersistenceStatusText}"
+                                   Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,7,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Text="{DynamicResource Memory.Cleanup.Section}" Style="{StaticResource LabelText}"/>
+                        <TextBlock Text="{DynamicResource Memory.Cleanup.Description}"
+                                   Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,5,0,0"/>
+                        <TextBlock Text="{Binding CleanupProgressText}"
+                                   Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,7,0,0"/>
+                        <ProgressBar IsIndeterminate="True"
+                                     Height="6"
+                                     Margin="0,7,0,0"
+                                     Background="{DynamicResource SurfaceSand}"
+                                     Foreground="{DynamicResource SageText}">
+                            <ProgressBar.Style>
+                                <Style TargetType="ProgressBar">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCleaning}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ProgressBar.Style>
+                        </ProgressBar>
+                        <TextBlock Text="{Binding CleanupResultText}"
+                                   Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,8,0,0"/>
+                        <TextBlock Text="{DynamicResource Memory.Cleanup.AvailableWarning}"
+                                   Style="{StaticResource CaptionText}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Style="{StaticResource SecondaryButton}"
+                            Content="{DynamicResource Memory.Cleanup.Button}"
+                            Command="{Binding ManualCleanupCommand}"
+                            Padding="16,10"
+                            VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

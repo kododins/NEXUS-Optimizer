@@ -6,16 +6,35 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Changed
+## [1.2.0-beta] - 2026-12-07
 
-- Project metadata, app branding, and release package naming now consistently
-  identify the V1.1 Beta version (`1.1.0-beta`).
+### Added
+
+- Memory Manager with live physical RAM usage, available and cached memory
+  readings, and a live usage chart.
+- User-confirmed cleanup that attempts to trim only NEXUS Optimizer's own
+  process working set and reports before/after memory measurements.
+- Configurable automatic memory monitoring and threshold-crossing alerts;
+  monitoring only observes and notifies and never cleans memory automatically.
+- Light, Dark, and System themes, plus English and Turkish language selection,
+  with runtime switching and persisted preferences.
+
+### Improved
+
+- Interface labels and dynamic status, dialog, and alert text are localized in
+  English and Turkish across the dashboard, cleaner, optimizations, memory
+  manager, system tools, logs, settings, and navigation.
+- Theme resources are centralized for runtime theme changes; the Light theme
+  retains the Premium Warm Cream design.
+- Activity Logs render timestamp, level, category, and message columns, with
+  log details available as a tooltip.
+- Dashboard polling stops when navigating away from the dashboard.
 
 ### Fixed
 
-- Activity Logs now render the timestamp, level, category, and message columns
-  instead of showing `NexusOptimizer.Core.Models.LogEntry`; the row container
-  uses the GridView-compatible template, and log details appear as a tooltip.
+- Project, assembly, informational, displayed, and package versions now target
+  `1.2.0-beta`; release packaging validates the matching `v1.2.0-beta` tag.
+- The Activity Logs search watermark is localized.
 
 ## [1.1.0-beta] - 2026-11-30
 

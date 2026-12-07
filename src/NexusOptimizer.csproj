@@ -13,10 +13,10 @@
     <AssemblyName>NexusOptimizer</AssemblyName>
     <RootNamespace>NexusOptimizer</RootNamespace>
     <ApplicationIcon>..\assets\icons\nexus.ico</ApplicationIcon>
-    <Version>1.1.0-beta</Version>
-    <AssemblyVersion>1.1.0.0</AssemblyVersion>
-    <FileVersion>1.1.0.0</FileVersion>
-    <InformationalVersion>1.1.0-beta</InformationalVersion>
+    <Version>1.2.0-beta</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
+    <InformationalVersion>1.2.0-beta</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>NEXUS Optimizer Contributors</Authors>
     <Company>NEXUS Optimizer</Company>

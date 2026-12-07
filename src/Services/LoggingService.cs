@@ -11,7 +11,7 @@ namespace NexusOptimizer.Services;
 /// Thread-safe logging service. All modifications are performed on the system change log
 /// and persisted to a dated log file. No telemetry, no remote calls.
 /// </summary>
-public sealed class LoggingService
+public sealed class LoggingService : IMemoryCleanupLogger
 {
     private static readonly Lazy<LoggingService> _instance =
         new(() => new LoggingService(), LazyThreadSafetyMode.ExecutionAndPublication);

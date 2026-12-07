@@ -6,6 +6,9 @@ using NexusOptimizer.Cleaner;
 using NexusOptimizer.Core.Composition;
 using NexusOptimizer.Optimizations;
 using NexusOptimizer.Services;
+using NexusOptimizer.SystemMonitor;
+using NexusOptimizer.UI.Services;
+using NexusOptimizer.UI.Themes;
 using NexusOptimizer.UI.ViewModels;
 using System.Runtime.ExceptionServices;
 
@@ -28,6 +31,17 @@ public sealed class CompositionTests
         Assert.Same(provider.GetRequiredService<CleanerService>(), provider.GetRequiredService<CleanerService>());
         Assert.Same(provider.GetRequiredService<OptimizationService>(), provider.GetRequiredService<OptimizationService>());
         Assert.Same(provider.GetRequiredService<SystemToolsService>(), provider.GetRequiredService<SystemToolsService>());
+        Assert.Same(LoggingService.Instance, provider.GetRequiredService<IMemoryCleanupLogger>());
+        Assert.Same(provider.GetRequiredService<SystemMonitorService>(), provider.GetRequiredService<IMemoryStatisticsProvider>());
+        Assert.IsType<MemoryCleanupService>(provider.GetRequiredService<IMemoryCleanupService>());
+        Assert.IsType<WindowsCurrentProcessWorkingSetTrimmer>(
+            provider.GetRequiredService<ICurrentProcessWorkingSetTrimmer>());
+        Assert.IsType<MemoryMonitoringSettingsStore>(
+            provider.GetRequiredService<IMemoryMonitoringSettingsStore>());
+        Assert.IsType<WpfMemoryAlertNotifier>(provider.GetRequiredService<IMemoryAlertNotifier>());
+        Assert.IsType<ThemeManager>(provider.GetRequiredService<IThemeManager>());
+        Assert.IsType<WindowsSystemThemePreferenceProvider>(
+            provider.GetRequiredService<ISystemThemePreferenceProvider>());
     }
 
     [Fact]
@@ -86,6 +100,39 @@ public sealed class CompositionTests
             Assert.Equal(NavigationPage.Logs, viewModel.CurrentPage);
             Assert.True(viewModel.IsLogs);
             Assert.Same(viewModel.LogsVM, viewModel.CurrentPageViewModel);
+
+            viewModel.NavigateCommand.Execute(NavigationPage.MemoryManager);
+            Assert.Equal(NavigationPage.MemoryManager, viewModel.CurrentPage);
+            Assert.True(viewModel.IsMemoryManager);
+            Assert.Same(viewModel.MemoryManagerVM, viewModel.CurrentPageViewModel);
+            Assert.True(viewModel.MemoryManagerVM.IsMonitoring);
+
+            viewModel.NavigateCommand.Execute(NavigationPage.Cleaner);
+            Assert.False(viewModel.MemoryManagerVM.IsMonitoring);
+
+            viewModel.NavigateCommand.Execute(NavigationPage.Settings);
+            Assert.Equal(NavigationPage.Settings, viewModel.CurrentPage);
+            Assert.True(viewModel.IsSettings);
+            Assert.Same(viewModel.SettingsVM, viewModel.CurrentPageViewModel);
+        });
+    }
+
+    [Fact]
+    public void MemoryManagerViewModel_StopsMonitoringWhenDisposed()
+    {
+        RunOnSta(() =>
+        {
+            var provider = new ServiceCollection()
+                .AddNexusOptimizer()
+                .BuildServiceProvider();
+            var viewModel = provider.GetRequiredService<MemoryManagerViewModel>();
+
+            viewModel.StartMonitoring();
+            Assert.True(viewModel.IsMonitoring);
+
+            provider.Dispose();
+
+            Assert.False(viewModel.IsMonitoring);
         });
     }
 

@@ -1,30 +1,36 @@
-// NEXUS Optimizer - Cleaner ViewModel
-// MIT License
-
 using NexusOptimizer.Cleaner;
 using NexusOptimizer.Core.Helpers;
 using NexusOptimizer.Core.Models;
 using NexusOptimizer.Services;
+using NexusOptimizer.UI.Localization;
+using NexusOptimizer.UI.Services;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
 
 namespace NexusOptimizer.UI.ViewModels;
 
-public sealed class CleanerViewModel : ViewModelBase
+public sealed class CleanerViewModel : ViewModelBase, IDisposable
 {
     private readonly CleanerService _cleaner;
     private readonly LoggingService _log;
+    private readonly ILocalizationService _localization;
 
     private bool _isScanning;
     private bool _isCleaning;
     private bool _hasScanResults;
     private bool _hasCleaningErrors;
-    private string _statusText = "Click 'Scan' to find temporary files.";
+    private string _statusText = string.Empty;
+    private string? _statusKey = "Cleaner.Status.PromptScan";
+    private object?[] _statusArguments = [];
     private string _totalSizeText = "0 B";
     private string _progressText = string.Empty;
+    private string? _progressKey;
+    private object?[] _progressArguments = [];
+    private bool _disposed;
 
-    public ObservableCollection<CleanerItem> ScanResults { get; } = [];
+    public ObservableCollection<CleanerItemOption> ScanResults { get; } = [];
     public ObservableCollection<string> CleaningHistory { get; } = [];
     public ObservableCollection<string> CleaningErrors { get; } = [];
 
@@ -33,146 +39,190 @@ public sealed class CleanerViewModel : ViewModelBase
     public ICommand SelectAllCommand { get; }
     public ICommand SelectNoneCommand { get; }
 
-    public bool IsScanning  { get => _isScanning;  set { SetField(ref _isScanning, value); UpdateCommands(); } }
-    public bool IsCleaning  { get => _isCleaning;  set { SetField(ref _isCleaning, value); UpdateCommands(); } }
+    public bool IsScanning
+    {
+        get => _isScanning;
+        set { SetField(ref _isScanning, value); UpdateCommands(); }
+    }
+
+    public bool IsCleaning
+    {
+        get => _isCleaning;
+        set { SetField(ref _isCleaning, value); UpdateCommands(); }
+    }
+
     public bool HasScanResults { get => _hasScanResults; set => SetField(ref _hasScanResults, value); }
     public bool HasCleaningErrors { get => _hasCleaningErrors; set => SetField(ref _hasCleaningErrors, value); }
-    public string StatusText { get => _statusText; set => SetField(ref _statusText, value); }
-    public string TotalSizeText { get => _totalSizeText; set => SetField(ref _totalSizeText, value); }
-    public string ProgressText { get => _progressText; set => SetField(ref _progressText, value); }
+    public string StatusText { get => _statusText; private set => SetField(ref _statusText, value); }
+    public string TotalSizeText { get => _totalSizeText; private set => SetField(ref _totalSizeText, value); }
+    public string ProgressText { get => _progressText; private set => SetField(ref _progressText, value); }
 
-    public CleanerViewModel(CleanerService cleaner, LoggingService log)
+    public CleanerViewModel(
+        CleanerService cleaner,
+        LoggingService log,
+        ILocalizationService localization)
     {
         _cleaner = cleaner;
         _log = log;
+        _localization = localization;
+        StatusText = _localization.GetString(_statusKey);
+        _localization.LanguageChanged += Localization_LanguageChanged;
 
-        ScanCommand     = new AsyncRelayCommand(ScanAsync, () => !IsScanning && !IsCleaning);
-        CleanCommand    = new AsyncRelayCommand(CleanAsync, () => HasScanResults && !IsScanning && !IsCleaning);
-        SelectAllCommand  = new RelayCommand(_ => SetAllSelected(true));
+        ScanCommand = new AsyncRelayCommand(ScanAsync, () => !IsScanning && !IsCleaning);
+        CleanCommand = new AsyncRelayCommand(CleanAsync, () => HasScanResults && !IsScanning && !IsCleaning);
+        SelectAllCommand = new RelayCommand(_ => SetAllSelected(true));
         SelectNoneCommand = new RelayCommand(_ => SetAllSelected(false));
     }
 
     private async Task ScanAsync()
     {
+        foreach (var item in ScanResults)
+            item.Dispose();
         IsScanning = true;
         ScanResults.Clear();
         HasScanResults = false;
-        StatusText = "Scanning...";
+        SetStatus("Cleaner.Status.Scanning");
         TotalSizeText = "0 B";
 
-        var progress = new Progress<string>(msg => ProgressText = msg);
+        var progress = new Progress<string>(SetScanProgress);
         try
         {
             var results = await _cleaner.ScanAsync(progress);
             foreach (var item in results)
             {
-                // Keep the "Selected:" total in sync when a checkbox is toggled.
                 item.PropertyChanged += (_, e) =>
                 {
                     if (e.PropertyName == nameof(CleanerItem.IsSelected))
                         UpdateTotalSize();
                 };
-                ScanResults.Add(item);
+                ScanResults.Add(new CleanerItemOption(item, _localization));
             }
 
             UpdateTotalSize();
             HasScanResults = ScanResults.Count > 0;
-            StatusText = HasScanResults
-                ? $"Found {ScanResults.Count} categories. Total: {TotalSizeText}"
-                : "No temporary files found.";
+            if (HasScanResults)
+                SetStatus("Cleaner.Status.FoundCategories", ScanResults.Count, TotalSizeText);
+            else
+                SetStatus("Cleaner.Status.NoFiles");
             _log.Log(LogLevel.Info, "Cleaner", $"Scan complete. {ScanResults.Count} categories found.");
         }
         catch (Exception ex)
         {
-            StatusText = $"Scan error: {ex.Message}";
+            SetStatus("Cleaner.Status.ScanError", ex.Message);
             _log.Log(LogLevel.Error, "Cleaner", "Scan failed.", ex.Message);
         }
         finally
         {
             IsScanning = false;
-            ProgressText = string.Empty;
+            SetProgress(string.Empty);
         }
     }
 
     private async Task CleanAsync()
     {
-        var selected = ScanResults.Where(r => r.IsSelected).ToList();
+        var selected = ScanResults.Where(item => item.IsSelected).ToList();
         if (selected.Count == 0)
         {
-            StatusText = "No items selected.";
+            SetStatus("Cleaner.Status.NoSelection");
             return;
         }
 
-        // Check for destructive items
-        bool hasRecycleBin = selected.Any(s => s.ItemType == CleanerItemType.RecycleBin);
+        bool hasRecycleBin = selected.Any(item => item.Item.ItemType == CleanerItemType.RecycleBin);
         if (hasRecycleBin)
         {
-            var confirm = MessageBox.Show(
-                "This will permanently empty your Recycle Bin.\n\nFiles in the Recycle Bin cannot be recovered after this operation.\n\nAre you sure?",
-                "Confirm: Empty Recycle Bin",
+            var confirm = ThemedMessageDialog.Show(
+                _localization.Format("Cleaner.Dialog.ConfirmRecycleBin", Environment.NewLine),
+                _localization.GetString("Cleaner.Dialog.Title.ConfirmRecycleBin"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
             if (confirm != MessageBoxResult.Yes)
             {
-                selected = selected.Where(s => s.ItemType != CleanerItemType.RecycleBin).ToList();
-                if (selected.Count == 0) return;
+                selected = selected.Where(item => item.Item.ItemType != CleanerItemType.RecycleBin).ToList();
+                if (selected.Count == 0)
+                    return;
             }
         }
 
         IsCleaning = true;
-        StatusText = "Cleaning...";
+        SetStatus("Cleaner.Status.Cleaning");
         CleaningErrors.Clear();
         HasCleaningErrors = false;
 
-        var progress = new Progress<string>(msg => ProgressText = msg);
+        var progress = new Progress<string>(_ => SetProgress("Cleaner.Progress.Cleaning"));
         try
         {
-            var (bytesFreed, filesDeleted, errors) = await _cleaner.CleanAsync(selected, progress);
-            var msg = $"Cleaned {filesDeleted:N0} files, freed {FormatBytes(bytesFreed)}.";
-            if (errors.Count > 0) msg += $" ({errors.Count} skipped.)";
-            CleaningHistory.Insert(0, $"[{DateTime.Now:HH:mm:ss}] {msg}");
-            if (CleaningHistory.Count > 100) CleaningHistory.RemoveAt(CleaningHistory.Count - 1);
+            var (bytesFreed, filesDeleted, errors) =
+                await _cleaner.CleanAsync(selected.Select(item => item.Item).ToList(), progress);
+            var formattedSize = FormatBytes(bytesFreed);
+            CleaningHistory.Insert(
+                0,
+                $"[{DateTime.Now:HH:mm:ss}] {filesDeleted:N0} files, {formattedSize}");
+            if (CleaningHistory.Count > 100)
+                CleaningHistory.RemoveAt(CleaningHistory.Count - 1);
 
-            // Show which individual files could not be removed (locked / access denied).
             const int maxDisplayedErrors = 200;
             foreach (var error in errors.Take(maxDisplayedErrors))
                 CleaningErrors.Add(error);
             if (errors.Count > maxDisplayedErrors)
-                CleaningErrors.Add($"… and {errors.Count - maxDisplayedErrors:N0} more.");
+                CleaningErrors.Add(_localization.Format("Cleaner.Progress.MoreErrors", errors.Count - maxDisplayedErrors));
             HasCleaningErrors = CleaningErrors.Count > 0;
 
-            // Rescan so the list and totals reflect what actually remains.
             await ScanAsync();
-            if (!StatusText.StartsWith("Scan error", StringComparison.Ordinal))
+            if (_statusKey != "Cleaner.Status.ScanError")
             {
-                StatusText = HasScanResults
-                    ? $"{msg} Remaining: {TotalSizeText}."
-                    : $"{msg} No temporary files remain.";
+                if (HasScanResults)
+                    SetStatus(
+                        errors.Count > 0
+                            ? "Cleaner.Status.CleanedSkippedRemaining"
+                            : "Cleaner.Status.CleanedRemaining",
+                        errors.Count > 0
+                            ? [filesDeleted, formattedSize, errors.Count, TotalSizeText]
+                            : [filesDeleted, formattedSize, TotalSizeText]);
+                else
+                    SetStatus(
+                        errors.Count > 0
+                            ? "Cleaner.Status.CleanedSkippedNoRemaining"
+                            : "Cleaner.Status.CleanedNoRemaining",
+                        errors.Count > 0
+                            ? [filesDeleted, formattedSize, errors.Count]
+                            : [filesDeleted, formattedSize]);
             }
         }
         catch (Exception ex)
         {
-            StatusText = $"Clean error: {ex.Message}";
+            SetStatus("Cleaner.Status.CleanError", ex.Message);
             _log.Log(LogLevel.Error, "Cleaner", "Clean failed.", ex.Message);
         }
         finally
         {
             IsCleaning = false;
-            ProgressText = string.Empty;
+            SetProgress(string.Empty);
         }
+    }
+
+    private void SetScanProgress(string message)
+    {
+        var key = message switch
+        {
+            "Scanning user temporary files..." => "Cleaner.Progress.ScanUserTemp",
+            "Scanning Windows temporary files..." => "Cleaner.Progress.ScanWindowsTemp",
+            "Scanning thumbnail cache..." => "Cleaner.Progress.ScanThumbnails",
+            "Checking Recycle Bin..." => "Cleaner.Progress.CheckRecycleBin",
+            _ => "Cleaner.Progress.Cleaning"
+        };
+        SetProgress(key);
     }
 
     private void SetAllSelected(bool value)
     {
-        foreach (var item in ScanResults) item.IsSelected = value;
+        foreach (var item in ScanResults)
+            item.IsSelected = value;
         UpdateTotalSize();
     }
 
     private void UpdateTotalSize()
     {
-        long total = ScanResults.Where(r => r.IsSelected).Sum(r => r.SizeBytes);
-        TotalSizeText = FormatBytes(total);
-        OnPropertyChanged(nameof(TotalSizeText));
+        TotalSizeText = FormatBytes(ScanResults.Where(item => item.IsSelected).Sum(item => item.Item.SizeBytes));
     }
 
     private static string FormatBytes(long bytes)
@@ -186,8 +236,107 @@ public sealed class CleanerViewModel : ViewModelBase
              : $"{bytes} B";
     }
 
-    private void UpdateCommands()
+    private void SetStatus(string key, params object?[] arguments)
     {
-        System.Windows.Input.CommandManager.InvalidateRequerySuggested();
+        _statusKey = key;
+        _statusArguments = arguments;
+        StatusText = _localization.Format(key, arguments);
+    }
+
+    private void SetProgress(string key, params object?[] arguments)
+    {
+        _progressKey = string.IsNullOrEmpty(key) ? null : key;
+        _progressArguments = arguments;
+        ProgressText = string.IsNullOrEmpty(key) ? string.Empty : _localization.Format(key, arguments);
+    }
+
+    private void Localization_LanguageChanged(object? sender, EventArgs e)
+    {
+        if (_statusKey is not null)
+            StatusText = _localization.Format(_statusKey, _statusArguments);
+        if (_progressKey is not null)
+            ProgressText = _localization.Format(_progressKey, _progressArguments);
+    }
+
+    private void UpdateCommands() => CommandManager.InvalidateRequerySuggested();
+
+    public void Dispose()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        _localization.LanguageChanged -= Localization_LanguageChanged;
+        foreach (var item in ScanResults)
+            item.Dispose();
+    }
+}
+
+public sealed class CleanerItemOption : ViewModelBase, IDisposable
+{
+    private readonly ILocalizationService _localization;
+    private bool _disposed;
+
+    public CleanerItemOption(CleanerItem item, ILocalizationService localization)
+    {
+        Item = item;
+        _localization = localization;
+        Item.PropertyChanged += Item_PropertyChanged;
+        _localization.LanguageChanged += Localization_LanguageChanged;
+    }
+
+    public CleanerItem Item { get; }
+    public string DisplayCategory => GetItemText("Category");
+    public string LocalizedDescription => GetItemText("Description");
+    public bool IsSelected
+    {
+        get => Item.IsSelected;
+        set => Item.IsSelected = value;
+    }
+    public string SizeDisplay => Item.SizeDisplay;
+    public string FileCountDisplay => _localization.Format(
+        Item.FileCount == 1 ? "Cleaner.File.One" : "Cleaner.File.Other",
+        Item.FileCount);
+
+    private string GetItemText(string field)
+    {
+        var key = Item.ItemType switch
+        {
+            CleanerItemType.UserTemp => "UserTemp",
+            CleanerItemType.WindowsTemp => "WindowsTemp",
+            CleanerItemType.ThumbnailCache => "ThumbnailCache",
+            CleanerItemType.RecycleBin => "RecycleBin",
+            _ => null
+        };
+        return key is null
+            ? field == "Category" ? Item.Category : Item.Description
+            : _localization.GetString($"Cleaner.{field}.{key}");
+    }
+
+    private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(CleanerItem.IsSelected))
+            OnPropertyChanged(nameof(IsSelected));
+        else if (e.PropertyName is nameof(CleanerItem.SizeDisplay))
+            OnPropertyChanged(nameof(SizeDisplay));
+        else if (e.PropertyName is nameof(CleanerItem.FileCount) or nameof(CleanerItem.FileCountDisplay))
+            OnPropertyChanged(nameof(FileCountDisplay));
+    }
+
+    private void Localization_LanguageChanged(object? sender, EventArgs e)
+    {
+        OnPropertyChanged(nameof(DisplayCategory));
+        OnPropertyChanged(nameof(LocalizedDescription));
+        OnPropertyChanged(nameof(FileCountDisplay));
+    }
+
+    public void Dispose()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        Item.PropertyChanged -= Item_PropertyChanged;
+        _localization.LanguageChanged -= Localization_LanguageChanged;
     }
 }

@@ -4,7 +4,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="UI/Styles/ColorPalette.xaml"/>
+                <ResourceDictionary Source="UI/Themes/Light.xaml"/>
                 <ResourceDictionary Source="UI/Styles/Typography.xaml"/>
                 <ResourceDictionary Source="UI/Styles/Controls.xaml"/>
             </ResourceDictionary.MergedDictionaries>

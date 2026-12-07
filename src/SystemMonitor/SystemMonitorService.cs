@@ -12,9 +12,19 @@ namespace NexusOptimizer.SystemMonitor;
 /// <summary>
 /// Provides real-time system metrics using Windows APIs and WMI.
 /// </summary>
-public sealed class SystemMonitorService : IDisposable
+public sealed class SystemMonitorService : IMemoryStatisticsProvider, IDisposable
 {
+    private static readonly string[] CachedMemoryCounterNames =
+    [
+        "Cache Bytes",
+        "Modified Page List Bytes",
+        "Standby Cache Reserve Bytes",
+        "Standby Cache Normal Priority Bytes"
+    ];
+
+    private readonly object _cachedMemoryLock = new();
     private PerformanceCounterWrapper? _cpuCounter;
+    private System.Diagnostics.PerformanceCounter[]? _cachedMemoryCounters;
     private bool _disposed;
 
     // Native API for memory status
@@ -83,6 +93,96 @@ public sealed class SystemMonitorService : IDisposable
             Uptime           = GetUptime(),
             Architecture     = arch
         };
+    }
+
+    public Task<PhysicalMemoryInfo?> GetPhysicalMemoryInfoAsync(CancellationToken cancellationToken = default)
+    {
+        return Task.Run(() =>
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var status = new MEMORYSTATUSEX { dwLength = (uint)Marshal.SizeOf<MEMORYSTATUSEX>() };
+            if (!GlobalMemoryStatusEx(ref status) ||
+                status.ullTotalPhys == 0 ||
+                status.ullAvailPhys > status.ullTotalPhys)
+            {
+                return null;
+            }
+
+            var usedBytes = status.ullTotalPhys - status.ullAvailPhys;
+            var usagePercent = (double)usedBytes / status.ullTotalPhys * 100.0;
+            if (!double.IsFinite(usagePercent) || usagePercent is < 0 or > 100)
+                return null;
+
+            return new PhysicalMemoryInfo(
+                status.ullTotalPhys,
+                usedBytes,
+                status.ullAvailPhys,
+                usagePercent);
+        }, cancellationToken);
+    }
+
+    public Task<ulong?> GetCachedMemoryBytesAsync(
+        ulong totalPhysicalBytes,
+        CancellationToken cancellationToken = default)
+    {
+        return Task.Run(() => ReadCachedMemoryBytes(totalPhysicalBytes, cancellationToken), cancellationToken);
+    }
+
+    private ulong? ReadCachedMemoryBytes(ulong totalPhysicalBytes, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        lock (_cachedMemoryLock)
+        {
+            if (_disposed)
+                throw new ObjectDisposedException(nameof(SystemMonitorService));
+
+            _cachedMemoryCounters ??= CreateCachedMemoryCounters();
+            var counters = _cachedMemoryCounters;
+            var values = new CachedMemoryCounterValues(
+                counters[0].RawValue,
+                counters[1].RawValue,
+                counters[2].RawValue,
+                counters[3].RawValue,
+                counters[4].RawValue);
+
+            cancellationToken.ThrowIfCancellationRequested();
+            return CachedMemoryCalculator.Calculate(values, totalPhysicalBytes);
+        }
+    }
+
+    private static System.Diagnostics.PerformanceCounter[] CreateCachedMemoryCounters()
+    {
+        var counters = new List<System.Diagnostics.PerformanceCounter>(5);
+        try
+        {
+            foreach (var counterName in CachedMemoryCounterNames)
+                counters.Add(new System.Diagnostics.PerformanceCounter("Memory", counterName, readOnly: true));
+
+            try
+            {
+                counters.Add(new System.Diagnostics.PerformanceCounter(
+                    "Memory",
+                    "Standby Cache Core Bytes",
+                    readOnly: true));
+            }
+            catch (InvalidOperationException)
+            {
+                counters.Add(new System.Diagnostics.PerformanceCounter(
+                    "Memory",
+                    "Standby Cache Code Bytes",
+                    readOnly: true));
+            }
+
+            return [.. counters];
+        }
+        catch
+        {
+            foreach (var counter in counters)
+                counter.Dispose();
+            throw;
+        }
     }
 
     private async Task<double> GetCpuUsageAsync()
@@ -187,8 +287,18 @@ public sealed class SystemMonitorService : IDisposable
 
     public void Dispose()
     {
-        if (_disposed) return;
-        _disposed = true;
+        lock (_cachedMemoryLock)
+        {
+            if (_disposed) return;
+            _disposed = true;
+            if (_cachedMemoryCounters is not null)
+            {
+                foreach (var counter in _cachedMemoryCounters)
+                    counter.Dispose();
+                _cachedMemoryCounters = null;
+            }
+        }
+
         _cpuCounter?.Dispose();
     }
 }

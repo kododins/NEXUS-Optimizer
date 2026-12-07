@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- ═══════════════════════════════════════════════
-         NEXUS Optimizer V1.1 — Premium Warm Cream
+         NEXUS Optimizer — Premium Warm Cream
          Warm ivory, soft cream, natural beige, taupe,
          muted sage and subtle warm gray.
     ══════════════════════════════════════════════════ -->
@@ -26,7 +26,7 @@
     <Color x:Key="AccentBlueColor">#FF6F8C74</Color>
     <Color x:Key="AccentBlueDimColor">#FF58725E</Color>
     <Color x:Key="AccentPurpleColor">#FF9A8468</Color>
-    <Color x:Key="AccentPurpleDimColor">#FF826D53</Color>
+    <Color x:Key="AccentPurpleDimColor">#FF695640</Color>
     <Color x:Key="AccentGlowColor">#336F8C74</Color>
 
     <!-- Semantic accents -->
@@ -36,18 +36,20 @@
     <Color x:Key="TaupeColor">#FF9A8468</Color>
     <Color x:Key="SandColor">#FFC9A97A</Color>
     <Color x:Key="CreamColor">#FFFFFAF1</Color>
+    <Color x:Key="InputFocusBackgroundColor">#FFFFFAF1</Color>
 
     <!-- Status colors -->
-    <Color x:Key="SuccessColor">#FF6E8F6A</Color>
-    <Color x:Key="WarningColor">#FFC1924E</Color>
-    <Color x:Key="ErrorColor">#FFB26852</Color>
-    <Color x:Key="InfoColor">#FF7E9099</Color>
+    <Color x:Key="SuccessColor">#FF52684F</Color>
+    <Color x:Key="WarningColor">#FF765018</Color>
+    <Color x:Key="ErrorColor">#FF864632</Color>
+    <Color x:Key="InfoColor">#FF4E626B</Color>
 
     <!-- Text -->
     <Color x:Key="TextPrimaryColor">#FF3E382F</Color>
-    <Color x:Key="TextSecondaryColor">#FF7A7061</Color>
-    <Color x:Key="TextMutedColor">#FFA79C8A</Color>
+    <Color x:Key="TextSecondaryColor">#FF655D51</Color>
+    <Color x:Key="TextMutedColor">#FF6B6256</Color>
     <Color x:Key="TextOnAccentColor">#FFFFFCF6</Color>
+    <Color x:Key="SageTextColor">#FF52684F</Color>
 
     <!-- Borders -->
     <Color x:Key="BorderColor">#FFE4DACA</Color>
@@ -75,11 +77,13 @@
     <SolidColorBrush x:Key="AccentPurpleDim"  Color="{StaticResource AccentPurpleDimColor}"/>
     <SolidColorBrush x:Key="AccentGlow"       Color="{StaticResource AccentGlowColor}"/>
     <SolidColorBrush x:Key="Sage"             Color="{StaticResource SageColor}"/>
+    <SolidColorBrush x:Key="SageText"         Color="{StaticResource SageTextColor}"/>
     <SolidColorBrush x:Key="SageDeep"         Color="{StaticResource SageDeepColor}"/>
     <SolidColorBrush x:Key="SageSoft"         Color="{StaticResource SageSoftColor}"/>
     <SolidColorBrush x:Key="Taupe"            Color="{StaticResource TaupeColor}"/>
     <SolidColorBrush x:Key="Sand"             Color="{StaticResource SandColor}"/>
     <SolidColorBrush x:Key="Cream"            Color="{StaticResource CreamColor}"/>
+    <SolidColorBrush x:Key="InputFocusBackground" Color="{StaticResource InputFocusBackgroundColor}"/>
     <SolidColorBrush x:Key="TextOnAccent"     Color="{StaticResource TextOnAccentColor}"/>
 
     <!-- Brush conversions: status -->
@@ -105,6 +109,12 @@
     <SolidColorBrush x:Key="RoseWash"    Color="#1AB26852"/>
     <SolidColorBrush x:Key="CreamWash"   Color="#B3FFFAF1"/>
     <SolidColorBrush x:Key="TitleBarBrush" Color="#FFF3ECDF"/>
+    <SolidColorBrush x:Key="ScrollbarThumbBrush" Color="#FFC9BFAC"/>
+    <SolidColorBrush x:Key="ScrollbarThumbHoverBrush" Color="#FFAB9D86"/>
+    <SolidColorBrush x:Key="ScrollbarThumbPressedBrush" Color="#FF8E8069"/>
+    <SolidColorBrush x:Key="ButtonHoverOverlayBrush" Color="#18FFFFFF"/>
+    <SolidColorBrush x:Key="WindowBorderBrush" Color="#B3FFFFFF"/>
+    <SolidColorBrush x:Key="SubtleOverlayBrush" Color="#22FFFFFF"/>
 
     <!-- Soft gradients (very restrained) -->
     <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,0">
@@ -135,6 +145,11 @@
     <LinearGradientBrush x:Key="DialogGradient" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#FFFFFCF7" Offset="0"/>
         <GradientStop Color="#FFF8F2E8" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DangerGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFC07B63" Offset="0"/>
+        <GradientStop Color="#FFA8604A" Offset="1"/>
     </LinearGradientBrush>
 
     <!-- Soft shadows -->

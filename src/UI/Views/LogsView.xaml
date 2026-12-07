@@ -19,25 +19,25 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="AUDIT TRAIL" Style="{StaticResource EyebrowText}"/>
-                <TextBlock Text="Activity Logs" Style="{StaticResource HeadingXL}" Margin="0,5,0,0"/>
-                <TextBlock Text="Every system modification is recorded here and saved to disk."
+                <TextBlock Text="{DynamicResource Logs.Eyebrow}" Style="{StaticResource EyebrowText}"/>
+                <TextBlock Text="{DynamicResource Logs.Title}" Style="{StaticResource HeadingXL}" Margin="0,5,0,0"/>
+                <TextBlock Text="{DynamicResource Logs.Description}"
                            Style="{StaticResource BodyText}" Margin="0,6,0,0"/>
             </StackPanel>
             <Border Grid.Column="1"
-                    Background="{StaticResource SurfaceSage}"
+                    Background="{DynamicResource SurfaceSage}"
                     CornerRadius="12"
                     Padding="13,9"
                     VerticalAlignment="Top">
                 <StackPanel Orientation="Horizontal">
                     <Ellipse Width="7" Height="7"
-                             Fill="{StaticResource Sage}"
+                             Fill="{DynamicResource Sage}"
                              VerticalAlignment="Center"/>
-                    <TextBlock Text="LOCAL ONLY"
+                    <TextBlock Text="{DynamicResource Logs.LocalOnly}"
                                FontFamily="{StaticResource TextFont}"
                                FontSize="9.5"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource SageDeep}"
+                               Foreground="{DynamicResource SageDeep}"
                                Margin="8,0,0,0"
                                VerticalAlignment="Center"/>
                 </StackPanel>
@@ -57,13 +57,15 @@
             <Grid Grid.Column="0">
                 <TextBox Style="{StaticResource NexusTextBox}"
                          Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}"
-                         Foreground="{StaticResource TextPrimary}"
+                         ToolTip="{DynamicResource Logs.Search}"
+                         AutomationProperties.Name="{DynamicResource Logs.Search}"
+                         Foreground="{DynamicResource TextPrimary}"
                          Padding="40,10,14,10"
-                         Tag="Search by message or category..."/>
+                         Tag="{DynamicResource Logs.Search}"/>
                 <TextBlock Text="&#xE721;"
                            FontFamily="{StaticResource IconFont}"
                            FontSize="13"
-                           Foreground="{StaticResource TextMuted}"
+                           Foreground="{DynamicResource TextMuted}"
                            HorizontalAlignment="Left"
                            VerticalAlignment="Center"
                            Margin="15,0,0,0"
@@ -80,7 +82,7 @@
                                FontSize="11"
                                VerticalAlignment="Center"
                                Margin="0,0,7,0"/>
-                    <TextBlock Text="Clear Filter" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Logs.ClearFilter}" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
 
@@ -94,7 +96,7 @@
                                FontSize="12"
                                VerticalAlignment="Center"
                                Margin="0,0,7,0"/>
-                    <TextBlock Text="Open Log Folder" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Logs.OpenFolder}" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
         </Grid>
@@ -115,7 +117,7 @@
                                         <TextBlock Text="{Binding TimestampDisplay}"
                                                    Style="{StaticResource MonoText}"
                                                    FontSize="10.5"
-                                                   Foreground="{StaticResource TextMuted}"
+                                                   Foreground="{DynamicResource TextMuted}"
                                                    VerticalAlignment="Center"/>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
@@ -128,16 +130,16 @@
                                                 <Style TargetType="Border">
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding Level}" Value="Info">
-                                                            <Setter Property="Background" Value="{StaticResource SageWash}"/>
+                                                            <Setter Property="Background" Value="{DynamicResource SageWash}"/>
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding Level}" Value="Success">
-                                                            <Setter Property="Background" Value="{StaticResource SurfaceSage}"/>
+                                                            <Setter Property="Background" Value="{DynamicResource SurfaceSage}"/>
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding Level}" Value="Warning">
-                                                            <Setter Property="Background" Value="{StaticResource SurfaceSand}"/>
+                                                            <Setter Property="Background" Value="{DynamicResource SurfaceSand}"/>
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding Level}" Value="Error">
-                                                            <Setter Property="Background" Value="{StaticResource SurfaceRose}"/>
+                                                            <Setter Property="Background" Value="{DynamicResource SurfaceRose}"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -148,16 +150,28 @@
                                                     <Style TargetType="TextBlock">
                                                         <Style.Triggers>
                                                             <DataTrigger Binding="{Binding Level}" Value="Info">
-                                                                <Setter Property="Foreground" Value="{StaticResource InfoBrush}"/>
+                                                                <Setter Property="Text" Value="{DynamicResource Logs.Level.Info}"/>
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding Level}" Value="Success">
-                                                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+                                                                <Setter Property="Text" Value="{DynamicResource Logs.Level.Success}"/>
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding Level}" Value="Warning">
-                                                                <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
+                                                                <Setter Property="Text" Value="{DynamicResource Logs.Level.Warning}"/>
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding Level}" Value="Error">
-                                                                <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
+                                                                <Setter Property="Text" Value="{DynamicResource Logs.Level.Error}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Info">
+                                                                <Setter Property="Foreground" Value="{DynamicResource InfoBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Success">
+                                                                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Warning">
+                                                                <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Level}" Value="Error">
+                                                                <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -171,10 +185,44 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Category}"
-                                                   Foreground="{StaticResource AccentPurple}"
+                                                   Foreground="{DynamicResource AccentPurple}"
                                                    FontSize="11.5"
                                                    FontWeight="SemiBold"
-                                                   VerticalAlignment="Center"/>
+                                                   VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Category}" Value="Application">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.Application}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Category}" Value="Cleaner">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.Cleaner}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Category}" Value="Elevation">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.Elevation}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Category}" Value="Localization">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.Localization}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Category}" Value="Memory Manager">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.MemoryManager}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Category}" Value="Memory Monitor">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.MemoryMonitor}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Category}" Value="Optimization">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.Optimization}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Category}" Value="SystemTools">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.SystemTools}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Category}" Value="Theme">
+                                                            <Setter Property="Text" Value="{DynamicResource Logs.Category.Theme}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -182,7 +230,7 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Message}"
-                                                   Foreground="{StaticResource TextPrimary}"
+                                                   Foreground="{DynamicResource TextPrimary}"
                                                    FontSize="12"
                                                    VerticalAlignment="Center"
                                                    TextTrimming="CharacterEllipsis">

@@ -5,8 +5,12 @@ using Microsoft.Extensions.DependencyInjection;
 using NexusOptimizer.Core.Composition;
 using NexusOptimizer.Services;
 using NexusOptimizer.UI.Views;
+using NexusOptimizer.UI.Themes;
+using NexusOptimizer.UI.Services;
+using NexusOptimizer.UI.Localization;
 using System.IO;
 using System.Linq;
+using System.Globalization;
 using System.Windows;
 
 namespace NexusOptimizer;
@@ -48,6 +52,8 @@ public partial class App : Application
                 ValidateScopes = true
             });
 
+            _serviceProvider.GetRequiredService<ILocalizationService>().Initialize();
+            _serviceProvider.GetRequiredService<IThemeManager>().Initialize();
             var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
             MainWindow = mainWindow;
 
@@ -77,9 +83,13 @@ public partial class App : Application
         {
             try { splash?.Close(); } catch { /* ignore transition cleanup */ }
             LoggingService.Instance.LogException("Application", "Startup failed.", ex);
-            MessageBox.Show(
-                $"NEXUS Optimizer could not start:\n\n{ex.Message}",
-                "NEXUS Optimizer — Startup Error",
+            ThemedMessageDialog.Show(
+                FormatLocalized(
+                    "App.Dialog.StartupError",
+                    "NEXUS Optimizer could not start:{0}{0}{1}",
+                    Environment.NewLine,
+                    ex.Message),
+                GetLocalizedText("App.Dialog.Title.StartupError", "NEXUS Optimizer - Startup Error"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             Shutdown(1);
@@ -102,9 +112,13 @@ public partial class App : Application
                 "Unhandled UI exception.",
                 ex.Exception);
 
-            MessageBox.Show(
-                $"An unexpected error occurred:\n\n{ex.Exception.Message}\n\nThe application will continue running.",
-                "NEXUS Optimizer — Error",
+            ThemedMessageDialog.Show(
+                FormatLocalized(
+                    "App.Dialog.UnexpectedError",
+                    "An unexpected error occurred:{0}{0}{1}{0}{0}The application will continue running.",
+                    Environment.NewLine,
+                    ex.Exception.Message),
+                GetLocalizedText("App.Dialog.Title.Error", "NEXUS Optimizer - Error"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             ex.Handled = true;
@@ -122,6 +136,15 @@ public partial class App : Application
             ex.SetObserved();
         };
     }
+
+    private string GetLocalizedText(string key, string fallback) =>
+        TryFindResource(key) as string ?? fallback;
+
+    private string FormatLocalized(string key, string fallback, params object?[] arguments) =>
+        string.Format(
+            CultureInfo.CurrentCulture,
+            GetLocalizedText(key, fallback),
+            arguments);
 
     private async Task RunElevatedActionAsync(string actionId, string resultPath)
     {

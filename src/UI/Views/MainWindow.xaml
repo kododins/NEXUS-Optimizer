@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:NexusOptimizer.UI.ViewModels"
         xmlns:views="clr-namespace:NexusOptimizer.UI.Views"
-        Title="NEXUS Optimizer V1.1 Beta"
+        Title="NEXUS Optimizer V1.2 Beta"
         Height="780" Width="1200"
         MinHeight="660" MinWidth="1010"
         WindowStartupLocation="CenterScreen"
@@ -32,13 +32,19 @@
         <DataTemplate DataType="{x:Type vm:LogsViewModel}">
             <views:LogsView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MemoryManagerViewModel}">
+            <views:MemoryManagerView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView/>
+        </DataTemplate>
 
         <!-- Window chrome buttons -->
         <Style x:Key="WindowControlButton" TargetType="Button">
             <Setter Property="Width" Value="40"/>
             <Setter Property="Height" Value="30"/>
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
             <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
             <Setter Property="FontSize" Value="10"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -49,7 +55,7 @@
                         <Border x:Name="Root" Background="Transparent" CornerRadius="9">
                             <Grid>
                                 <Border x:Name="Hover"
-                                        Background="{StaticResource SageWash}"
+                                        Background="{DynamicResource SageWash}"
                                         CornerRadius="9"
                                         Opacity="0"/>
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -77,8 +83,8 @@
                                 </Trigger.ExitActions>
                             </Trigger>
                             <Trigger Property="Tag" Value="Close">
-                                <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
-                                <Setter TargetName="Hover" Property="Background" Value="{StaticResource RoseWash}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/>
+                                <Setter TargetName="Hover" Property="Background" Value="{DynamicResource RoseWash}"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Root" Property="Opacity" Value="0.72"/>
@@ -94,7 +100,7 @@
         </Style>
 
         <Style x:Key="VersionPill" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource SurfaceSage}"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceSage}"/>
             <Setter Property="CornerRadius" Value="9"/>
             <Setter Property="Padding" Value="9,4"/>
         </Style>
@@ -109,10 +115,10 @@
         <Border x:Name="WindowFrame"
                 Margin="14"
                 CornerRadius="24"
-                Background="{StaticResource WindowGradient}"
-                BorderBrush="#B3FFFFFF"
+                Background="{DynamicResource WindowGradient}"
+                BorderBrush="{DynamicResource WindowBorderBrush}"
                 BorderThickness="1"
-                Effect="{StaticResource WindowShadow}"
+                Effect="{DynamicResource WindowShadow}"
                 RenderTransformOrigin="0.5,0.5">
             <Grid x:Name="WindowContent" SizeChanged="WindowContent_SizeChanged">
                 <Grid.ColumnDefinitions>
@@ -129,8 +135,8 @@
                      Custom title bar
                 ════════════════════════════════════════ -->
                 <Border Grid.ColumnSpan="2" Grid.Row="0"
-                        Background="{StaticResource TitleBarBrush}"
-                        BorderBrush="{StaticResource BorderBrush}"
+                        Background="{DynamicResource TitleBarBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,0,0,1"
                         MouseLeftButtonDown="TitleBar_MouseDown">
                     <Grid>
@@ -146,7 +152,7 @@
                                     Margin="20,0,0,0">
                             <Border Width="30" Height="30"
                                     CornerRadius="9"
-                                    Effect="{StaticResource SoftShadow}">
+                                    Effect="{DynamicResource SoftShadow}">
                                 <Border.Background>
                                     <ImageBrush ImageSource="/Assets/logo.png" Stretch="UniformToFill"/>
                                 </Border.Background>
@@ -156,12 +162,12 @@
                                            FontFamily="{StaticResource DisplayFont}"
                                            FontSize="13"
                                            FontWeight="Bold"
-                                           Foreground="{StaticResource SageDeep}"/>
+                                           Foreground="{DynamicResource SageDeep}"/>
                                 <TextBlock Text="OPTIMIZER"
                                            FontFamily="{StaticResource TextFont}"
                                            FontSize="8"
                                            FontWeight="SemiBold"
-                                           Foreground="{StaticResource TextMuted}"/>
+                                           Foreground="{DynamicResource TextMuted}"/>
                             </StackPanel>
                         </StackPanel>
 
@@ -172,13 +178,13 @@
                             <TextBlock Text="NEXUS Optimizer"
                                        FontFamily="{StaticResource TextFont}"
                                        FontSize="11.5"
-                                       Foreground="{StaticResource TextMuted}"/>
+                                       Foreground="{DynamicResource TextMuted}"/>
                             <Border Style="{StaticResource VersionPill}" Margin="10,0,0,0">
                                 <TextBlock Text="{Binding AppVersion}"
                                            FontFamily="{StaticResource TextFont}"
                                            FontSize="10"
                                            FontWeight="SemiBold"
-                                           Foreground="{StaticResource SageDeep}"/>
+                                           Foreground="{DynamicResource SageDeep}"/>
                             </Border>
                         </StackPanel>
 
@@ -188,19 +194,19 @@
                                     VerticalAlignment="Center">
                             <Button Style="{StaticResource WindowControlButton}"
                                     Content="&#xE921;"
-                                    ToolTip="Minimize"
+                                    ToolTip="{DynamicResource App.Tooltip.Minimize}"
                                     Click="MinimizeButton_Click"/>
                             <Button x:Name="MaximizeButton"
                                     Style="{StaticResource WindowControlButton}"
                                     Content="&#xE922;"
-                                    ToolTip="Maximize"
+                                    ToolTip="{DynamicResource App.Tooltip.Maximize}"
                                     Margin="2,0"
                                     Click="MaximizeButton_Click"/>
                             <Button x:Name="CloseButton"
                                     Style="{StaticResource WindowControlButton}"
                                     Content="&#xE8BB;"
                                     Tag="Close"
-                                    ToolTip="Close"
+                                    ToolTip="{DynamicResource App.Tooltip.Close}"
                                     Click="CloseButton_Click"/>
                         </StackPanel>
                     </Grid>
@@ -210,8 +216,8 @@
                      Sidebar
                 ════════════════════════════════════════ -->
                 <Border Grid.Column="0" Grid.Row="1"
-                        Background="{StaticResource SidebarGradient}"
-                        BorderBrush="{StaticResource BorderBrush}"
+                        Background="{DynamicResource SidebarGradient}"
+                        BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,0,1,0">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -229,7 +235,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Border Width="54" Height="54"
                                         CornerRadius="17"
-                                        Effect="{StaticResource LiftedShadow}">
+                                        Effect="{DynamicResource LiftedShadow}">
                                     <Border.Background>
                                         <ImageBrush ImageSource="/Assets/logo.png" Stretch="UniformToFill"/>
                                     </Border.Background>
@@ -241,12 +247,12 @@
                                                FontFamily="{StaticResource DisplayFont}"
                                                FontSize="19"
                                                FontWeight="Bold"
-                                               Foreground="{StaticResource TextPrimary}"/>
+                                               Foreground="{DynamicResource TextPrimary}"/>
                                     <TextBlock Text="O P T I M I Z E R"
                                                FontFamily="{StaticResource TextFont}"
                                                FontSize="8"
                                                FontWeight="SemiBold"
-                                               Foreground="{StaticResource TextMuted}"
+                                               Foreground="{DynamicResource TextMuted}"
                                                Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Grid>
@@ -255,19 +261,19 @@
                                 <Border Style="{StaticResource VersionPill}">
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse Width="6" Height="6"
-                                                 Fill="{StaticResource Sage}"
+                                                 Fill="{DynamicResource Sage}"
                                                  VerticalAlignment="Center"/>
                                         <TextBlock Text="{Binding VersionBadge}"
                                                    FontFamily="{StaticResource TextFont}"
                                                    FontSize="9.5"
                                                    FontWeight="SemiBold"
-                                                   Foreground="{StaticResource SageDeep}"
+                                                   Foreground="{DynamicResource SageDeep}"
                                                    Margin="6,0,0,0"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
 
-                            <TextBlock Text="Thoughtful Windows care"
+                            <TextBlock Text="{DynamicResource App.Brand.Tagline}"
                                        Style="{StaticResource CaptionText}"
                                        Margin="3,10,0,0"/>
                         </StackPanel>
@@ -277,7 +283,7 @@
                                       Style="{StaticResource NexusScrollViewer}"
                                       Padding="0">
                             <StackPanel Margin="0,4,0,10">
-                                <TextBlock Text="WORKSPACE" Style="{StaticResource SidebarGroupLabel}"/>
+                                <TextBlock Text="{DynamicResource Nav.Workspace}" Style="{StaticResource SidebarGroupLabel}"/>
 
                                 <RadioButton Style="{StaticResource NavButton}"
                                              IsChecked="{Binding IsDashboard, Mode=OneWay}"
@@ -285,7 +291,7 @@
                                              CommandParameter="{x:Static vm:NavigationPage.Dashboard}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE80F;" Style="{StaticResource IconGlyph}" Margin="0,0,12,0"/>
-                                        <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Nav.Dashboard}" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </RadioButton>
 
@@ -295,13 +301,13 @@
                                              CommandParameter="{x:Static vm:NavigationPage.Cleaner}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE74D;" Style="{StaticResource IconGlyph}" Margin="0,0,12,0"/>
-                                        <TextBlock Text="System Cleaner" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Nav.Cleaner}" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </RadioButton>
 
                                 <Separator Style="{StaticResource NexusSeparator}" Margin="20,8"/>
 
-                                <TextBlock Text="SYSTEM" Style="{StaticResource SidebarGroupLabel}"/>
+                                <TextBlock Text="{DynamicResource Nav.System}" Style="{StaticResource SidebarGroupLabel}"/>
 
                                 <RadioButton Style="{StaticResource NavButton}"
                                              IsChecked="{Binding IsOptimizations, Mode=OneWay}"
@@ -309,7 +315,17 @@
                                              CommandParameter="{x:Static vm:NavigationPage.Optimizations}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE945;" Style="{StaticResource IconGlyph}" Margin="0,0,12,0"/>
-                                        <TextBlock Text="Optimizations" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Nav.Optimizations}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <RadioButton Style="{StaticResource NavButton}"
+                                             IsChecked="{Binding IsMemoryManager, Mode=OneWay}"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="{x:Static vm:NavigationPage.MemoryManager}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE950;" Style="{StaticResource IconGlyph}" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{DynamicResource Nav.MemoryManager}" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </RadioButton>
 
@@ -319,13 +335,13 @@
                                              CommandParameter="{x:Static vm:NavigationPage.SystemTools}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE90F;" Style="{StaticResource IconGlyph}" Margin="0,0,12,0"/>
-                                        <TextBlock Text="System Tools" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Nav.SystemTools}" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </RadioButton>
 
                                 <Separator Style="{StaticResource NexusSeparator}" Margin="20,8"/>
 
-                                <TextBlock Text="INSIGHTS" Style="{StaticResource SidebarGroupLabel}"/>
+                                <TextBlock Text="{DynamicResource Nav.Insights}" Style="{StaticResource SidebarGroupLabel}"/>
 
                                 <RadioButton Style="{StaticResource NavButton}"
                                              IsChecked="{Binding IsLogs, Mode=OneWay}"
@@ -333,7 +349,21 @@
                                              CommandParameter="{x:Static vm:NavigationPage.Logs}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8A5;" Style="{StaticResource IconGlyph}" Margin="0,0,12,0"/>
-                                        <TextBlock Text="Activity Logs" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{DynamicResource Nav.ActivityLogs}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <Separator Style="{StaticResource NexusSeparator}" Margin="20,8"/>
+
+                                <TextBlock Text="{DynamicResource Nav.Preferences}" Style="{StaticResource SidebarGroupLabel}"/>
+
+                                <RadioButton Style="{StaticResource NavButton}"
+                                             IsChecked="{Binding IsSettings, Mode=OneWay}"
+                                             Command="{Binding NavigateCommand}"
+                                             CommandParameter="{x:Static vm:NavigationPage.Settings}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE713;" Style="{StaticResource IconGlyph}" Margin="0,0,12,0"/>
+                                        <TextBlock Text="{DynamicResource Nav.Settings}" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </RadioButton>
                             </StackPanel>
@@ -342,13 +372,13 @@
                         <!-- Footer -->
                         <Border Grid.Row="2"
                                 Padding="18,14"
-                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="0,1,0,0">
                             <StackPanel>
-                                <Border Background="{StaticResource CreamWash}"
+                                <Border Background="{DynamicResource CreamWash}"
                                         CornerRadius="11"
                                         Padding="12,8"
-                                        BorderBrush="{StaticResource BorderSoft}"
+                                        BorderBrush="{DynamicResource BorderSoft}"
                                         BorderThickness="1">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE72E;"
@@ -359,16 +389,16 @@
                                                    FontFamily="{StaticResource TextFont}"
                                                    FontSize="11"
                                                    FontWeight="SemiBold"
-                                                   Foreground="{StaticResource TextSecondary}"
+                                                   Foreground="{DynamicResource TextSecondary}"
                                                    VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
-                                <TextBlock Text="MIT Licensed · Open Source"
+                                <TextBlock Text="{DynamicResource App.Brand.License}"
                                            Style="{StaticResource CaptionText}"
                                            FontSize="10"
                                            HorizontalAlignment="Center"
                                            Margin="0,10,0,0"/>
-                                <TextBlock Text="No telemetry · Local only"
+                                <TextBlock Text="{DynamicResource App.Brand.Privacy}"
                                            Style="{StaticResource CaptionText}"
                                            FontSize="10"
                                            HorizontalAlignment="Center"
@@ -382,7 +412,7 @@
                      Page host
                 ════════════════════════════════════════ -->
                 <Border Grid.Column="1" Grid.Row="1"
-                        Background="{StaticResource BackgroundDark}">
+                        Background="{DynamicResource BackgroundDark}">
                     <ContentControl x:Name="PageHost"
                                     Content="{Binding CurrentPageViewModel}"
                                     RenderTransformOrigin="0.5,0.5">
@@ -396,32 +426,32 @@
                      Status bar
                 ════════════════════════════════════════ -->
                 <Border Grid.ColumnSpan="2" Grid.Row="2"
-                        Background="{StaticResource TitleBarBrush}"
-                        BorderBrush="{StaticResource BorderBrush}"
+                        Background="{DynamicResource TitleBarBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,1,0,0">
                     <Grid Margin="22,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Ellipse Width="7" Height="7"
-                                     Fill="{StaticResource SuccessBrush}"/>
+                                     Fill="{DynamicResource SuccessBrush}"/>
                             <TextBlock Text="{Binding StatusMessage}"
                                        FontFamily="{StaticResource TextFont}"
                                        FontSize="11"
-                                       Foreground="{StaticResource TextSecondary}"
+                                       Foreground="{DynamicResource TextSecondary}"
                                        Margin="8,0,0,0"
                                        VerticalAlignment="Center"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center">
-                            <TextBlock Text="SAFE"
+                            <TextBlock Text="{DynamicResource App.Footer.Safe}"
                                        Style="{StaticResource LabelText}"
                                        FontSize="9"/>
                             <TextBlock Text="·" Style="{StaticResource LabelText}" FontSize="9" Margin="7,0"/>
-                            <TextBlock Text="OPEN SOURCE"
+                            <TextBlock Text="{DynamicResource App.Footer.OpenSource}"
                                        Style="{StaticResource LabelText}"
                                        FontSize="9"/>
                             <TextBlock Text="·" Style="{StaticResource LabelText}" FontSize="9" Margin="7,0"/>
-                            <TextBlock Text="NO TELEMETRY"
+                            <TextBlock Text="{DynamicResource App.Footer.NoTelemetry}"
                                        Style="{StaticResource LabelText}"
                                        FontSize="9"/>
                         </StackPanel>
@@ -437,18 +467,18 @@
                 Panel.ZIndex="10"
                 Margin="14"
                 CornerRadius="24"
-                Background="{StaticResource WindowGradient}"
-                BorderBrush="#B3FFFFFF"
+                Background="{DynamicResource WindowGradient}"
+                BorderBrush="{DynamicResource WindowBorderBrush}"
                 BorderThickness="1"
                 Opacity="0"
                 Visibility="Collapsed"
                 IsHitTestVisible="False"
-                Effect="{StaticResource WindowShadow}">
+                Effect="{DynamicResource WindowShadow}">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Border Width="112" Height="112"
                         CornerRadius="31"
                         HorizontalAlignment="Center"
-                        Effect="{StaticResource LiftedShadow}">
+                        Effect="{DynamicResource LiftedShadow}">
                     <Border.Background>
                         <ImageBrush ImageSource="/Assets/logo.png" Stretch="UniformToFill"/>
                     </Border.Background>
@@ -459,14 +489,14 @@
                            FontFamily="{StaticResource DisplayFont}"
                            FontSize="28"
                            FontWeight="Bold"
-                           Foreground="{StaticResource TextPrimary}"/>
+                           Foreground="{DynamicResource TextPrimary}"/>
                 <TextBlock Text="O P T I M I Z E R"
                            HorizontalAlignment="Center"
                            Margin="0,4,0,0"
                            FontFamily="{StaticResource TextFont}"
                            FontSize="10"
                            FontWeight="SemiBold"
-                           Foreground="{StaticResource TextMuted}"/>
+                           Foreground="{DynamicResource TextMuted}"/>
                 <Border Style="{StaticResource VersionPill}"
                         HorizontalAlignment="Center"
                         Margin="0,14,0,0">
@@ -474,7 +504,7 @@
                                FontFamily="{StaticResource TextFont}"
                                FontSize="9.5"
                                FontWeight="SemiBold"
-                               Foreground="{StaticResource SageDeep}"/>
+                               Foreground="{DynamicResource SageDeep}"/>
                 </Border>
             </StackPanel>
         </Border>

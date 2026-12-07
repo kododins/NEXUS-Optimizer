@@ -13,26 +13,26 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="SYSTEM OVERVIEW" Style="{StaticResource EyebrowText}"/>
-                    <TextBlock Text="Dashboard" Style="{StaticResource HeadingXL}" Margin="0,5,0,0"/>
-                    <TextBlock Text="Real-time system performance monitoring, beautifully quiet."
+                    <TextBlock Text="{DynamicResource Dashboard.Eyebrow}" Style="{StaticResource EyebrowText}"/>
+                    <TextBlock Text="{DynamicResource Dashboard.Title}" Style="{StaticResource HeadingXL}" Margin="0,5,0,0"/>
+                    <TextBlock Text="{DynamicResource Dashboard.Description}"
                                Style="{StaticResource BodyText}" Margin="0,6,0,0"/>
                 </StackPanel>
 
                 <Border Grid.Column="1"
-                        Background="{StaticResource SurfaceSage}"
+                        Background="{DynamicResource SurfaceSage}"
                         CornerRadius="12"
                         Padding="13,9"
                         VerticalAlignment="Top">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="7" Height="7"
-                                 Fill="{StaticResource SuccessBrush}"
+                                 Fill="{DynamicResource SuccessBrush}"
                                  VerticalAlignment="Center"/>
-                        <TextBlock Text="LIVE MONITORING"
+                        <TextBlock Text="{DynamicResource Dashboard.Live}"
                                    FontFamily="{StaticResource TextFont}"
                                    FontSize="9.5"
                                    FontWeight="SemiBold"
-                                   Foreground="{StaticResource SageDeep}"
+                                   Foreground="{DynamicResource SageDeep}"
                                    Margin="8,0,0,0"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
@@ -52,13 +52,13 @@
                 <Border Grid.Column="0" Style="{StaticResource AccentCard}" Padding="22,20">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="36" Height="36" CornerRadius="12" Background="{StaticResource SurfaceSage}">
+                            <Border Width="36" Height="36" CornerRadius="12" Background="{DynamicResource SurfaceSage}">
                                 <TextBlock Text="CPU" FontFamily="{StaticResource TextFont}"
                                            FontSize="8.5" FontWeight="Bold"
-                                           Foreground="{StaticResource SageDeep}"
+                                           Foreground="{DynamicResource SageDeep}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Text="CPU USAGE" Style="{StaticResource LabelText}"
+                            <TextBlock Text="{DynamicResource Dashboard.CpuUsage}" Style="{StaticResource LabelText}"
                                        Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <TextBlock Text="{Binding CpuUsageText}" Style="{StaticResource MetricValue}"
@@ -77,13 +77,13 @@
                 <Border Grid.Column="2" Style="{StaticResource AccentCard}" Padding="22,20">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="36" Height="36" CornerRadius="12" Background="{StaticResource SurfaceSage}">
+                            <Border Width="36" Height="36" CornerRadius="12" Background="{DynamicResource SurfaceSage}">
                                 <TextBlock Text="RAM" FontFamily="{StaticResource TextFont}"
                                            FontSize="8.5" FontWeight="Bold"
-                                           Foreground="{StaticResource SageDeep}"
+                                           Foreground="{DynamicResource SageDeep}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Text="RAM USAGE" Style="{StaticResource LabelText}"
+                            <TextBlock Text="{DynamicResource Dashboard.RamUsage}" Style="{StaticResource LabelText}"
                                        Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <TextBlock Text="{Binding RamUsageText}" Style="{StaticResource MetricValue}"
@@ -101,13 +101,13 @@
                 <Border Grid.Column="4" Style="{StaticResource AccentCard}" Padding="22,20">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="36" Height="36" CornerRadius="12" Background="{StaticResource SurfaceSage}">
+                            <Border Width="36" Height="36" CornerRadius="12" Background="{DynamicResource SurfaceSage}">
                                 <TextBlock Text="DSK" FontFamily="{StaticResource TextFont}"
                                            FontSize="8.5" FontWeight="Bold"
-                                           Foreground="{StaticResource SageDeep}"
+                                           Foreground="{DynamicResource SageDeep}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Text="DISK USAGE" Style="{StaticResource LabelText}"
+                            <TextBlock Text="{DynamicResource Dashboard.DiskUsage}" Style="{StaticResource LabelText}"
                                        Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <TextBlock Text="{Binding DiskUsageText}" Style="{StaticResource MetricValue}"
@@ -134,13 +134,13 @@
                 <Border Grid.Column="0" Style="{StaticResource Card}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                            <Border Width="34" Height="34" CornerRadius="11" Background="{StaticResource SurfaceTaupe}">
+                            <Border Width="34" Height="34" CornerRadius="11" Background="{DynamicResource SurfaceTaupe}">
                                 <TextBlock Text="HW" FontFamily="{StaticResource TextFont}"
                                            FontSize="8.5" FontWeight="Bold"
-                                           Foreground="{StaticResource AccentPurpleDim}"
+                                           Foreground="{DynamicResource AccentPurpleDim}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Text="HARDWARE" Style="{StaticResource LabelText}"
+                            <TextBlock Text="{DynamicResource Dashboard.Hardware}" Style="{StaticResource LabelText}"
                                        Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Grid>
@@ -158,13 +158,13 @@
                             <TextBlock Grid.Row="0" Grid.Column="1"
                                        Text="{Binding CpuModel}"
                                        Style="{StaticResource BodyText}"
-                                       FontSize="12.5" Foreground="{StaticResource TextPrimary}"/>
+                                       FontSize="12.5" Foreground="{DynamicResource TextPrimary}"/>
                             <TextBlock Grid.Row="2" Grid.Column="0" Text="GPU"
                                        Style="{StaticResource LabelText}" VerticalAlignment="Top" Margin="0,2,0,0"/>
                             <TextBlock Grid.Row="2" Grid.Column="1"
                                        Text="{Binding GpuModel}"
                                        Style="{StaticResource BodyText}"
-                                       FontSize="12.5" Foreground="{StaticResource TextPrimary}"/>
+                                       FontSize="12.5" Foreground="{DynamicResource TextPrimary}"/>
                         </Grid>
                     </StackPanel>
                 </Border>
@@ -172,13 +172,13 @@
                 <Border Grid.Column="2" Style="{StaticResource Card}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                            <Border Width="34" Height="34" CornerRadius="11" Background="{StaticResource SurfaceSage}">
+                            <Border Width="34" Height="34" CornerRadius="11" Background="{DynamicResource SurfaceSage}">
                                 <TextBlock Text="OS" FontFamily="{StaticResource TextFont}"
                                            FontSize="8.5" FontWeight="Bold"
-                                           Foreground="{StaticResource SageDeep}"
+                                           Foreground="{DynamicResource SageDeep}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Text="SYSTEM" Style="{StaticResource LabelText}"
+                            <TextBlock Text="{DynamicResource Dashboard.System}" Style="{StaticResource LabelText}"
                                        Margin="10,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <Grid>
@@ -193,44 +193,44 @@
                                 <RowDefinition Height="12"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="WINDOWS"
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource Dashboard.Windows}"
                                        Style="{StaticResource LabelText}" VerticalAlignment="Top" Margin="0,2,0,0"/>
                             <TextBlock Grid.Row="0" Grid.Column="1"
                                        Text="{Binding WindowsVersion}"
                                        Style="{StaticResource BodyText}"
-                                       FontSize="12.5" Foreground="{StaticResource TextPrimary}"/>
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="UPTIME"
+                                       FontSize="12.5" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource Dashboard.Uptime}"
                                        Style="{StaticResource LabelText}" VerticalAlignment="Center"/>
                             <TextBlock Grid.Row="2" Grid.Column="1"
                                        Text="{Binding Uptime}"
                                        Style="{StaticResource MonoText}" FontSize="13"/>
-                            <TextBlock Grid.Row="4" Grid.Column="0" Text="ARCH"
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="{DynamicResource Dashboard.Architecture}"
                                        Style="{StaticResource LabelText}" VerticalAlignment="Center"/>
                             <TextBlock Grid.Row="4" Grid.Column="1"
                                        Text="{Binding Architecture}"
                                        Style="{StaticResource BodyText}"
-                                       FontSize="12.5" Foreground="{StaticResource TextPrimary}"/>
+                                       FontSize="12.5" Foreground="{DynamicResource TextPrimary}"/>
                         </Grid>
                     </StackPanel>
                 </Border>
             </Grid>
 
             <!-- Refresh status -->
-            <Border Background="{StaticResource SageWash}"
+            <Border Background="{DynamicResource SageWash}"
                     CornerRadius="14"
                     Padding="16,12">
                 <Grid>
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="7" Height="7"
-                                 Fill="{StaticResource Sage}"
+                                 Fill="{DynamicResource Sage}"
                                  VerticalAlignment="Center"/>
                         <TextBlock Text="{Binding StatusText}"
                                    FontFamily="{StaticResource TextFont}"
                                    FontSize="11.5"
-                                   Foreground="{StaticResource TextSecondary}"
+                                   Foreground="{DynamicResource TextSecondary}"
                                    Margin="8,0,0,0"/>
                     </StackPanel>
-                    <TextBlock Text="Auto-refreshes every 2 seconds"
+                    <TextBlock Text="{DynamicResource Dashboard.AutoRefresh}"
                                Style="{StaticResource LabelText}"
                                HorizontalAlignment="Right"
                                VerticalAlignment="Center"/>

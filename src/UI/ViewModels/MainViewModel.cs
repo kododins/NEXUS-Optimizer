@@ -4,6 +4,7 @@
 using NexusOptimizer.Core;
 using NexusOptimizer.Core.Helpers;
 using NexusOptimizer.Services;
+using NexusOptimizer.UI.Localization;
 using System.Windows.Input;
 
 namespace NexusOptimizer.UI.ViewModels;
@@ -14,34 +15,48 @@ public enum NavigationPage
     Cleaner,
     Optimizations,
     SystemTools,
-    Logs
+    Logs,
+    MemoryManager,
+    Settings
 }
 
-public sealed class MainViewModel : ViewModelBase
+public sealed class MainViewModel : ViewModelBase, IDisposable
 {
     private NavigationPage _currentPage = NavigationPage.Dashboard;
     private ViewModelBase? _currentPageViewModel;
-    private string _statusMessage = "Ready";
+    private string _statusMessage = string.Empty;
     private bool _isElevated;
+    private readonly ILocalizationService _localization;
+    private bool _disposed;
 
     public DashboardViewModel DashboardVM { get; }
     public CleanerViewModel CleanerVM { get; }
     public OptimizationsViewModel OptimizationsVM { get; }
     public SystemToolsViewModel SystemToolsVM { get; }
     public LogsViewModel LogsVM { get; }
+    public MemoryManagerViewModel MemoryManagerVM { get; }
+    public SettingsViewModel SettingsVM { get; }
 
     public MainViewModel(
         DashboardViewModel dashboardVM,
         CleanerViewModel cleanerVM,
         OptimizationsViewModel optimizationsVM,
         SystemToolsViewModel systemToolsVM,
-        LogsViewModel logsVM)
+        LogsViewModel logsVM,
+        MemoryManagerViewModel memoryManagerVM,
+        SettingsViewModel settingsVM,
+        ILocalizationService localization)
     {
         DashboardVM = dashboardVM;
         CleanerVM = cleanerVM;
         OptimizationsVM = optimizationsVM;
         SystemToolsVM = systemToolsVM;
         LogsVM = logsVM;
+        MemoryManagerVM = memoryManagerVM;
+        SettingsVM = settingsVM;
+        _localization = localization;
+        _statusMessage = _localization.GetString(LocalizationKeys.Ready);
+        _localization.LanguageChanged += Localization_LanguageChanged;
 
         _currentPageViewModel = DashboardVM;
         _isElevated = ElevationService.IsElevated;
@@ -63,6 +78,8 @@ public sealed class MainViewModel : ViewModelBase
                     NavigationPage.Optimizations => OptimizationsVM,
                     NavigationPage.SystemTools   => SystemToolsVM,
                     NavigationPage.Logs          => LogsVM,
+                    NavigationPage.MemoryManager => MemoryManagerVM,
+                    NavigationPage.Settings      => SettingsVM,
                     _                            => DashboardVM
                 };
                 // Notify page-specific booleans
@@ -71,6 +88,8 @@ public sealed class MainViewModel : ViewModelBase
                 OnPropertyChanged(nameof(IsOptimizations));
                 OnPropertyChanged(nameof(IsSystemTools));
                 OnPropertyChanged(nameof(IsLogs));
+                OnPropertyChanged(nameof(IsMemoryManager));
+                OnPropertyChanged(nameof(IsSettings));
             }
         }
     }
@@ -90,15 +109,20 @@ public sealed class MainViewModel : ViewModelBase
     public bool IsElevated
     {
         get => _isElevated;
-        set => SetField(ref _isElevated, value);
+        set
+        {
+            if (SetField(ref _isElevated, value))
+                OnPropertyChanged(nameof(ElevationBadge));
+        }
     }
 
-    public string ElevationBadge => IsElevated ? "Administrator" : "Standard user";
+    public string ElevationBadge => _localization.GetString(
+        IsElevated ? "App.Elevation.Administrator" : "App.Elevation.StandardUser");
 
     /// <summary>Version shown in the title bar, read from assembly metadata.</summary>
     public string AppVersion => AppInfo.DisplayVersion;
 
-    /// <summary>Compact badge text, for example "V1.1 BETA".</summary>
+    /// <summary>Compact badge text, for example "V1.2 BETA".</summary>
     public string VersionBadge => AppInfo.VersionBadge;
 
     // Navigation booleans for RadioButton IsChecked bindings
@@ -107,14 +131,37 @@ public sealed class MainViewModel : ViewModelBase
     public bool IsOptimizations => CurrentPage == NavigationPage.Optimizations;
     public bool IsSystemTools   => CurrentPage == NavigationPage.SystemTools;
     public bool IsLogs          => CurrentPage == NavigationPage.Logs;
+    public bool IsMemoryManager => CurrentPage == NavigationPage.MemoryManager;
+    public bool IsSettings      => CurrentPage == NavigationPage.Settings;
 
     public ICommand NavigateCommand { get; }
 
     private void Navigate(NavigationPage page)
     {
         CurrentPage = page;
-        // Start the dashboard monitor when user switches to it
+        if (page == NavigationPage.MemoryManager)
+            MemoryManagerVM.StartMonitoring();
+        else
+            MemoryManagerVM.StopMonitoring();
+
         if (page == NavigationPage.Dashboard)
             DashboardVM.StartMonitoring();
+        else
+            DashboardVM.StopMonitoring();
+    }
+
+    private void Localization_LanguageChanged(object? sender, EventArgs e)
+    {
+        StatusMessage = _localization.GetString(LocalizationKeys.Ready);
+        OnPropertyChanged(nameof(ElevationBadge));
+    }
+
+    public void Dispose()
+    {
+        if (_disposed)
+            return;
+
+        _disposed = true;
+        _localization.LanguageChanged -= Localization_LanguageChanged;
     }
 }

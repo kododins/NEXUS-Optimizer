@@ -41,7 +41,7 @@ body:
     id: version
     attributes:
       label: NEXUS Optimizer version
-      placeholder: "1.0.0"
+      placeholder: "1.2.0-beta"
     validations:
       required: true
   - type: input
