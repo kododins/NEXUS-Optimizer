@@ -6,6 +6,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Project metadata, app branding, and release package naming now consistently
+  identify the V1.1 Beta version (`1.1.0-beta`).
+
 ### Fixed
 
 - Activity Logs now render the timestamp, level, category, and message columns

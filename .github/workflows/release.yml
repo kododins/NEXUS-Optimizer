@@ -6,7 +6,7 @@ on:
       - 'v*'
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   DOTNET_NOLOGO: true
@@ -27,6 +27,22 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Validate tag version
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content -LiteralPath 'src\NexusOptimizer.csproj' -Raw
+          $version = [string]$project.Project.PropertyGroup.Version
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            throw 'Could not read <Version> from src\NexusOptimizer.csproj.'
+          }
+
+          $expectedTag = "v$version"
+          if ($env:GITHUB_REF_NAME -cne $expectedTag) {
+            throw "Release tag '$env:GITHUB_REF_NAME' does not match project version '$expectedTag'."
+          }
+
+          Write-Host "Release tag matches project version: $expectedTag"
+
       - name: Build ZIP and SHA256
         shell: pwsh
         run: ./scripts/publish.ps1
@@ -40,3 +56,14 @@ jobs:
             dist/*.sha256
           if-no-files-found: error
           retention-days: 30
+
+      - name: Create GitHub prerelease
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: NEXUS Optimizer V1.1 Beta
+          prerelease: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.zip
+            dist/*.sha256

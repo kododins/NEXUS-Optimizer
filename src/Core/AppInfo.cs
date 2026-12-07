@@ -15,7 +15,10 @@ public static class AppInfo
     /// <summary>"1.1.0-beta" for metadata that carries a prerelease suffix.</summary>
     public static string Version { get; } = ReadVersion();
 
-    /// <summary>"V1.1 Beta" (or "v1.0.0" for stable builds).</summary>
+    /// <summary>
+    /// "1.1.0-beta" displays as "V1.1 Beta"; stable versions display as "v" plus
+    /// their full numeric version.
+    /// </summary>
     public static string DisplayVersion { get; } = FormatDisplayVersion(Version);
 
     /// <summary>"V1.1 BETA" for compact sidebar and status badges.</summary>

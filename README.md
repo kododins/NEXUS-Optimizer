@@ -1,11 +1,11 @@
-# NEXUS Optimizer V1.1
+# NEXUS Optimizer V1.1 Beta
 
 A Windows desktop optimization and cleanup utility built with WPF and .NET 8.
-NEXUS Optimizer V1.1 features a complete visual redesign on a Premium Warm Cream
-design system: warm ivory, soft cream, natural beige, taupe, muted sage accents,
-soft rounded corners, layered shadows, and calm low-contrast typography. Every
-optimization action remains transparent and reversible — what it changes, its
-side effects, and how to undo it are still clearly documented.
+NEXUS Optimizer V1.1 Beta features a complete visual redesign on a Premium Warm
+Cream design system: warm ivory, soft cream, natural beige, taupe, muted sage
+accents, soft rounded corners, layered shadows, and calm low-contrast
+typography. Every optimization action remains transparent and reversible — what
+it changes, its side effects, and how to undo it are still clearly documented.
 
 ## Preview
 
@@ -24,13 +24,13 @@ side effects, and how to undo it are still clearly documented.
 ## Features
 
 - **Dashboard** — live CPU, RAM, and disk usage plus hardware and Windows details
-  in the V1.1 Warm Cream theme.
+  in the V1.1 Beta Warm Cream theme.
 - **System Cleaner** — scans user temp, Windows temp, thumbnail cache, and the
   Recycle Bin. Protected personal and system paths are never touched. Designed
-  for the V1.1 rounded-card aesthetic.
+  for the V1.1 Beta rounded-card aesthetic.
 - **Optimizations** — documented actions such as DNS cache flush, power-plan
   switching, Disk Cleanup, Storage Sense, and Windows Maintenance, presented
-  in the V1.1 UI.
+  in the V1.1 Beta UI.
 - **System Tools** — shortcuts for Task Manager, Device Manager, Event Viewer,
   Services, Windows Update settings, and SFC/DISM health checks.
 - **Logs** — an in-app audit log mirrored to a dated local log file.
@@ -105,8 +105,8 @@ ZIP, and writes a SHA256 checksum:
 Output is written to `dist\`:
 
 ```text
-NexusOptimizer-v1.1.0-win-x64.zip
-NexusOptimizer-v1.1.0-win-x64.zip.sha256
+NexusOptimizer-v1.1.0-beta-win-x64.zip
+NexusOptimizer-v1.1.0-beta-win-x64.zip.sha256
 ```
 
 ## Releases
@@ -116,10 +116,10 @@ code-signed, Windows SmartScreen may show a warning on first launch; verify the
 downloaded archive against the published SHA256 checksum before running it:
 
 ```powershell
-Get-FileHash .\NexusOptimizer-v1.1.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\NexusOptimizer-v1.1.0-beta-win-x64.zip -Algorithm SHA256
 ```
 
-Each release is produced from an annotated tag (for example `v1.1.0`) by
+Each release is produced from an annotated tag (for example `v1.1.0-beta`) by
 `.github/workflows/release.yml`.
 
 ## Project layout
