@@ -8,27 +8,28 @@
 
 ## Reporting a vulnerability
 
-Please do not report security vulnerabilities in public issues.
+Please do not publish vulnerability details, proof-of-concept code, or
+exploitation steps in a public issue.
 
-Use GitHub's private vulnerability reporting for this repository
-(**Security → Report a vulnerability**). If that is unavailable, contact the
-maintainers through a private channel listed on the repository profile.
+Check the repository's **Security** tab for **Report a vulnerability**. Use
+GitHub's private vulnerability reporting feature if that option is available
+to you; its availability is controlled by repository settings and is not
+assumed here. If private reporting is unavailable, contact the maintainers
+through a private channel listed on the repository profile. If no private
+channel is listed, open a minimal public issue asking for a private reporting
+contact without including sensitive details.
 
-Include:
+Include, when safe to do so:
 
 - A description of the issue and its impact.
-- Steps to reproduce, or a minimal proof of concept.
+- Steps to reproduce or a minimal proof of concept.
 - The NEXUS Optimizer version and Windows version.
-- Any relevant log excerpts with personal paths and usernames removed.
+- Relevant log excerpts with personal paths and usernames removed.
 
-You can expect an acknowledgement within a reasonable timeframe and a status
-update after the report has been reviewed. Please allow time for a fix before
-public disclosure.
+There is no published response-time guarantee. Please allow maintainers time
+to assess a report and coordinate a fix before public disclosure.
 
 ## Scope
-
-NEXUS Optimizer runs locally, performs file cleanup and Windows configuration
-changes, and requests Administrator rights only for actions that need them.
 
 In scope:
 
@@ -48,14 +49,15 @@ Out of scope:
 
 ## Release integrity
 
-Release archives are published with a SHA256 checksum. Verify the downloaded
-archive before running it:
+The currently published prerelease includes a SHA256 checksum asset. Verify
+the downloaded archive before running it:
 
-```powershell
-Get-FileHash .\NexusOptimizer-v1.0.0-win-x64.zip -Algorithm SHA256
-```
+- [V1.2.0-beta release page](https://github.com/kododins/NEXUS-Optimizer/releases/tag/v1.2.0-beta)
+- [V1.2.0-beta ZIP checksum](https://github.com/kododins/NEXUS-Optimizer/releases/download/v1.2.0-beta/NexusOptimizer-v1.2.0-beta-win-x64.zip.sha256)
+
+For PowerShell verification steps, see the [installation guide](docs/INSTALLATION.md).
 
 ## Privacy
 
-NEXUS Optimizer has no telemetry and makes no network requests for user data.
-Logs are stored locally under `%LOCALAPPDATA%\NexusOptimizer\Logs`.
+Application logs and settings are stored locally. The app does not send logs
+or user data to a remote logging service.

@@ -19,7 +19,7 @@ Requirements:
 - Git
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/kododins/NEXUS-Optimizer.git
 cd NEXUS-Optimizer
 dotnet restore NexusOptimizer.sln
 dotnet build NexusOptimizer.sln -c Release

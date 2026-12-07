@@ -230,7 +230,7 @@
                 <TextBlock Style="{StaticResource LabelText}"
                            Foreground="{DynamicResource ErrorBrush}">
                     <Run Text="{DynamicResource Cleaner.ErrorsPrefix}"/>
-                    <Run Text="{Binding CleaningErrors.Count}"/>
+                    <Run Text="{Binding CleaningErrors.Count, Mode=OneWay}"/>
                     <Run Text="{DynamicResource Cleaner.ErrorsSuffix}"/>
                 </TextBlock>
                 <ScrollViewer MaxHeight="110" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">

@@ -24,9 +24,14 @@
                                Margin="0,5,0,12"/>
                     <ComboBox ItemsSource="{Binding ThemeModeOptions}"
                               SelectedItem="{Binding SelectedThemeOption, Mode=TwoWay}"
-                              DisplayMemberPath="DisplayName"
                               Style="{DynamicResource NexusComboBox}"
-                              AutomationProperties.Name="{DynamicResource Settings.Theme.Title}"/>
+                              AutomationProperties.Name="{DynamicResource Settings.Theme.Title}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DisplayName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                     <TextBlock Text="{Binding ThemeDescription}"
                                Style="{DynamicResource CaptionText}"
                                TextWrapping="Wrap"
@@ -46,9 +51,14 @@
                                Margin="0,5,0,12"/>
                     <ComboBox ItemsSource="{Binding LanguageOptions}"
                               SelectedItem="{Binding SelectedLanguageOption, Mode=TwoWay}"
-                              DisplayMemberPath="DisplayName"
                               Style="{DynamicResource NexusComboBox}"
-                              AutomationProperties.Name="{DynamicResource Settings.Language.Title}"/>
+                              AutomationProperties.Name="{DynamicResource Settings.Language.Title}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DisplayName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                     <TextBlock Text="{Binding LanguageStatusText}"
                                Style="{DynamicResource CaptionText}"
                                TextWrapping="Wrap"
